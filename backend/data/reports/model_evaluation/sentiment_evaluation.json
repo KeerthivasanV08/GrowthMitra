@@ -1,0 +1,126 @@
+{
+  "evaluated_at": "2026-12-13T08:05:53Z",
+  "labels": [
+    "negative",
+    "neutral",
+    "positive"
+  ],
+  "val_macro_f1": 0.5888,
+  "test_macro_f1": 0.5403,
+  "per_language_macro_f1": {
+    "English": 0.4438,
+    "Hindi": 0.3599,
+    "Hinglish": 0.8444,
+    "Tamil": 0.4581,
+    "Tanglish": 0.6054
+  },
+  "per_class_metrics": {
+    "negative": {
+      "precision": 1.0,
+      "recall": 0.7827687776141384,
+      "f1-score": 0.8781495249896737,
+      "support": 1358.0
+    },
+    "neutral": {
+      "precision": 0.10517799352750809,
+      "recall": 0.2968036529680365,
+      "f1-score": 0.15531660692951016,
+      "support": 657.0
+    },
+    "positive": {
+      "precision": 0.7212121212121212,
+      "recall": 0.4954892435808466,
+      "f1-score": 0.5874125874125874,
+      "support": 2882.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      1063,
+      205,
+      90
+    ],
+    [
+      0,
+      195,
+      462
+    ],
+    [
+      0,
+      1454,
+      1428
+    ]
+  ],
+  "error_analysis_samples": [
+    {
+      "sample_id": "LNG_000045",
+      "language": "English",
+      "text": "Please share the catalog details and stock availability for laptop in Lucknow.",
+      "true_sentiment": "positive",
+      "predicted_sentiment": "neutral"
+    },
+    {
+      "sample_id": "LNG_000058",
+      "language": "Tamil",
+      "text": "Ahmedabad அனுப்ப லேப்டாப் மொத்த விலை மற்றும் கொட்டேஷன் அனுப்ப முடியுமா?",
+      "true_sentiment": "neutral",
+      "predicted_sentiment": "positive"
+    },
+    {
+      "sample_id": "LNG_000101",
+      "language": "Tamil",
+      "text": "நேரில் வந்து மூலிகை பேஷியல் மாதிரிகளைப் பார்க்க நாளை காலை அப்பாயின்ட்மென்ட் பதிவு செய்யலாமா?",
+      "true_sentiment": "positive",
+      "predicted_sentiment": "neutral"
+    },
+    {
+      "sample_id": "LNG_000118",
+      "language": "Tamil",
+      "text": "தற்போது தொடர்ந்து மெசேஜ் அனுப்பாமல் இடைவெளி விடவும், பின்னர் நானே அழைக்கிறேன்.",
+      "true_sentiment": "negative",
+      "predicted_sentiment": "positive"
+    },
+    {
+      "sample_id": "LNG_000125",
+      "language": "Tamil",
+      "text": "தற்போது தொடர்ந்து மெசேஜ் அனுப்பாமல் இடைவெளி விடவும், பின்னர் நானே அழைக்கிறேன்.",
+      "true_sentiment": "negative",
+      "predicted_sentiment": "positive"
+    },
+    {
+      "sample_id": "LNG_000140",
+      "language": "English",
+      "text": "Thanks! Please also share your Ahmedabad store address and Sunday timings.",
+      "true_sentiment": "positive",
+      "predicted_sentiment": "neutral"
+    },
+    {
+      "sample_id": "LNG_000150",
+      "language": "Hinglish",
+      "text": "Thank you! Lucknow shop ka address aur Sunday timing bhi bhej dijiye.",
+      "true_sentiment": "positive",
+      "predicted_sentiment": "neutral"
+    },
+    {
+      "sample_id": "LNG_000151",
+      "language": "English",
+      "text": "Thanks! Please also share your Ahmedabad store address and Sunday timings.",
+      "true_sentiment": "positive",
+      "predicted_sentiment": "neutral"
+    },
+    {
+      "sample_id": "LNG_000152",
+      "language": "English",
+      "text": "Thanks! Please also share your Lucknow store address and Sunday timings.",
+      "true_sentiment": "positive",
+      "predicted_sentiment": "neutral"
+    },
+    {
+      "sample_id": "LNG_000171",
+      "language": "Tanglish",
+      "text": "20 herbal facial ku GST bill oda exact quotation price evlo varum sir?",
+      "true_sentiment": "positive",
+      "predicted_sentiment": "neutral"
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "model_name": "lightgbm_lead_conversion",
+  "version": "model_v1.0",
+  "algorithm": "LightGBM Binary Classifier + Isotonic Calibration",
+  "dataset_version": "1.0.0",
+  "feature_version": "feat_v1.0",
+  "training_timestamp": "2026-12-13T08:05:04Z",
+  "best_hyperparameters": {
+    "num_leaves": 31,
+    "learning_rate": 0.05,
+    "min_child_samples": 40,
+    "subsample": 0.85,
+    "colsample_bytree": 0.85
+  },
+  "input_schema": [
+    "business_industry",
+    "business_region",
+    "lead_source",
+    "lead_budget",
+    "product_fit",
+    "enquiry_count",
+    "price_request_count",
+    "quotation_request_count",
+    "brochure_request_count",
+    "callback_request_count",
+    "days_since_last_interaction",
+    "average_response_time",
+    "median_response_time",
+    "reply_rate",
+    "engagement_frequency",
+    "purchase_history",
+    "referral_signal",
+    "source_quality",
+    "locality_group",
+    "language_group",
+    "contacted_flag"
+  ],
+  "target": "converted",
+  "evaluation_metrics": {
+    "roc_auc": 0.6764,
+    "pr_auc": 0.6382,
+    "brier_score": 0.2223,
+    "precision_at_10pct": 0.7444,
+    "recall_at_10pct": 0.1512,
+    "precision_at_20pct": 0.6713,
+    "recall_at_20pct": 0.2727,
+    "top_decile_lift": 1.5117,
+    "confusion_matrix_at_0_5": [
+      [
+        895,
+        912
+      ],
+      [
+        372,
+        1381
+      ]
+    ],
+    "calibration_curve": {
+      "fraction_of_positives": [
+        0.2512,
+        0.3409,
+        0.5235,
+        0.5887,
+        0.5878,
+        0.7574
+      ],
+      "mean_predicted_value": [
+        0.2136,
+        0.3707,
+        0.5113,
+        0.5811,
+        0.621,
+        0.7818
+      ]
+    }
+  },
+  "artifact_path": "D:\\GrowthMitra\\backend\\data\\artifacts\\lead_scoring\\lightgbm_model.pkl",
+  "top_5_features_by_shap": [
+    "contacted_flag",
+    "average_response_time",
+    "days_since_last_interaction",
+    "source_quality",
+    "engagement_frequency"
+  ],
+  "limitations": [
+    "Trained on synthetic MSME lead conversion trajectories; requires local calibration on live tenant outcomes.",
+    "Pending outcomes are excluded from binary training."
+  ]
+}

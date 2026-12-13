@@ -1,0 +1,30 @@
+{
+  "generated_at": "2026-12-13T08:03:36Z",
+  "seed": 42,
+  "requested_rows": 32000,
+  "validation_status": "PASS",
+  "row_counts": {
+    "businesses": 32000,
+    "products": 32000,
+    "leads": 32000,
+    "customer_identity": 32000,
+    "lead_events": 32000,
+    "interactions": 32000,
+    "outcomes": 32000,
+    "relationships": 32000,
+    "consent": 32000,
+    "audit_events": 32000,
+    "conversations": 32000,
+    "followup_labels": 32000,
+    "brand_stories": 32000,
+    "content_posts": 32000,
+    "content_market_reference": 32000,
+    "social_calendar": 32000,
+    "campaigns": 32000,
+    "campaign_assignments": 32000,
+    "campaign_events": 45650,
+    "sales": 32000,
+    "language_samples": 32000
+  },
+  "cross_dataset_invariant_errors": []
+}

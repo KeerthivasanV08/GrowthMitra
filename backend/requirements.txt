@@ -1,0 +1,43 @@
+# GrowthMitra Backend & ML Foundation Dependencies (Python 3.11+, Render-compatible CPU builds)
+# Core data & scientific stack
+numpy>=1.26.4,<2.4.0
+pandas>=2.2.0,<2.4.0
+scipy>=1.13.0,<1.16.0
+pyarrow>=17.0.0
+
+# ML & statistical modeling
+scikit-learn>=1.5.0,<1.7.0
+lightgbm>=4.5.0,<4.7.0
+imbalanced-learn>=0.12.0
+shap>=0.46.0
+joblib>=1.4.0
+
+# Validation, config & generation
+pydantic>=2.8.0,<3.0.0
+pydantic-settings>=2.4.0
+python-dotenv>=1.0.0
+Faker>=30.0.0
+requests>=2.31.0
+
+# Graph & database adapters
+networkx>=3.3
+neo4j>=5.24.0
+psycopg2-binary>=2.9.9
+SQLAlchemy>=2.0.30
+
+# NLP, embeddings & retrieval (CPU-safe)
+sentence-transformers>=3.2.0
+transformers>=4.45.0
+faiss-cpu>=1.9.0
+
+# API & testing
+fastapi>=0.135.0
+uvicorn>=0.30.0
+httpx>=0.27.0
+pytest>=8.0.0
+
+# Optional packages (install separately when needed; see DATA_COLLECTION.md):
+# openpyxl>=3.1.2       # Only needed if reading .xlsx UCI Online Retail directly
+# statsmodels>=0.14.2   # Optional extended statistical diagnostics
+# pgvector>=0.3.5       # Required when PostgreSQL pgvector extension is enabled
+# torch>=2.4.0          # CPU torch pulled automatically by sentence-transformers/transformers

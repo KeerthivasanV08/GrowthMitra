@@ -1,0 +1,10 @@
+{
+  "status": "processed",
+  "source_file": "D:\\GrowthMitra\\backend\\data\\raw\\public\\bank_marketing\\bank\\bank-full.csv",
+  "output_file": "D:\\GrowthMitra\\backend\\data\\processed\\campaigns\\bank_marketing_clean.csv",
+  "original_row_count": 45211,
+  "processed_row_count": 45211,
+  "positive_rate": 0.117,
+  "leakage_note": "duration column retained only for post-call analysis; excluded from pre-call scoring.",
+  "processed_at": "2026-12-13T08:10:33Z"
+}

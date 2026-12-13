@@ -1,0 +1,167 @@
+{
+  "evaluated_at": "2026-12-13T08:05:43Z",
+  "labels": [
+    "appointment",
+    "defer",
+    "general_information",
+    "price_enquiry",
+    "product_enquiry",
+    "purchase_intent",
+    "support",
+    "unsubscribe"
+  ],
+  "val_macro_f1": 0.7481,
+  "test_macro_f1": 0.9706,
+  "per_language_macro_f1": {
+    "English": 1.0,
+    "Hindi": 0.8178,
+    "Hinglish": 1.0,
+    "Tamil": 1.0,
+    "Tanglish": 1.0
+  },
+  "per_script_macro_f1": {
+    "Devanagari": 1.0,
+    "Latin": 1.0,
+    "Mixed_Devanagari_Latin": 0.3333,
+    "Mixed_Tamil_Latin": 1.0,
+    "Tamil": 1.0
+  },
+  "native_reviewed_code_mixed_test_f1": 1.0,
+  "per_class_metrics": {
+    "appointment": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 556.0
+    },
+    "defer": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 490.0
+    },
+    "general_information": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 595.0
+    },
+    "price_enquiry": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 775.0
+    },
+    "product_enquiry": {
+      "precision": 1.0,
+      "recall": 0.8069738480697385,
+      "f1-score": 0.8931771192281185,
+      "support": 803.0
+    },
+    "purchase_intent": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 615.0
+    },
+    "support": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 537.0
+    },
+    "unsubscribe": {
+      "precision": 0.7723935389133627,
+      "recall": 1.0,
+      "f1-score": 0.8715824357912179,
+      "support": 526.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      556,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      490,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      595,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      775,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      648,
+      0,
+      0,
+      155
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      615,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      537,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      526
+    ]
+  ],
+  "advanced_transformer_adapter": {
+    "identifier": "google/muril-base-cased",
+    "licence": "Apache-2.0",
+    "note": "Optional multilingual fine-tuning adapter supported via transformers; TF-IDF+LR packaged for lightweight Render CPU deployment."
+  }
+}

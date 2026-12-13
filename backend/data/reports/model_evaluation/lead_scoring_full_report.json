@@ -1,0 +1,191 @@
+{
+  "bayesian_prior_evaluation": {
+    "evaluated_at": "2026-12-13T08:04:55Z",
+    "prior_provenance": "prototype_synthetic_priors_from_train_split",
+    "disclaimer": "Prototype priors derived from synthetic MSME training split; not real-world empirical market benchmarks.",
+    "validation": {
+      "n": 3743,
+      "roc_auc": 0.494,
+      "pr_auc": 0.48,
+      "brier_score": 0.2517
+    },
+    "test": {
+      "n": 3560,
+      "roc_auc": 0.5194,
+      "pr_auc": 0.5052,
+      "brier_score": 0.2506
+    }
+  },
+  "lead_scoring_model_comparison": {
+    "evaluated_at": "2026-12-13T08:05:04Z",
+    "test_rows": 3560,
+    "test_positive_rate": 0.4924,
+    "models": {
+      "industry_prior_baseline": {
+        "roc_auc": 0.4951,
+        "pr_auc": 0.4876,
+        "brier_score": 0.2504,
+        "precision_at_10pct": 0.4635,
+        "recall_at_10pct": 0.0941,
+        "precision_at_20pct": 0.4817,
+        "recall_at_20pct": 0.1957,
+        "top_decile_lift": 0.9413,
+        "confusion_matrix_at_0_5": [
+          [
+            1807,
+            0
+          ],
+          [
+            1753,
+            0
+          ]
+        ],
+        "calibration_curve": {
+          "fraction_of_positives": [
+            0.5108,
+            0.4836,
+            0.4889,
+            0.4381,
+            0.5255,
+            0.4958,
+            0.4937,
+            0.4632
+          ],
+          "mean_predicted_value": [
+            0.4604,
+            0.4653,
+            0.4662,
+            0.4799,
+            0.4835,
+            0.4856,
+            0.4888,
+            0.4904
+          ]
+        }
+      },
+      "rules_only_baseline": {
+        "roc_auc": 0.5608,
+        "pr_auc": 0.5307,
+        "brier_score": 0.2504,
+        "precision_at_10pct": 0.514,
+        "recall_at_10pct": 0.1044,
+        "precision_at_20pct": 0.5407,
+        "recall_at_20pct": 0.2196,
+        "top_decile_lift": 1.0438,
+        "confusion_matrix_at_0_5": [
+          [
+            1553,
+            254
+          ],
+          [
+            1483,
+            270
+          ]
+        ],
+        "calibration_curve": {
+          "fraction_of_positives": [
+            0.4067,
+            0.3933,
+            0.4664,
+            0.5315,
+            0.5056,
+            0.5348,
+            0.591,
+            0.5101
+          ],
+          "mean_predicted_value": [
+            0.3662,
+            0.3976,
+            0.4176,
+            0.4367,
+            0.454,
+            0.4716,
+            0.4922,
+            0.5867
+          ]
+        }
+      },
+      "lightgbm_calibrated": {
+        "roc_auc": 0.6764,
+        "pr_auc": 0.6382,
+        "brier_score": 0.2223,
+        "precision_at_10pct": 0.7444,
+        "recall_at_10pct": 0.1512,
+        "precision_at_20pct": 0.6713,
+        "recall_at_20pct": 0.2727,
+        "top_decile_lift": 1.5117,
+        "confusion_matrix_at_0_5": [
+          [
+            895,
+            912
+          ],
+          [
+            372,
+            1381
+          ]
+        ],
+        "calibration_curve": {
+          "fraction_of_positives": [
+            0.2512,
+            0.3409,
+            0.5235,
+            0.5887,
+            0.5878,
+            0.7574
+          ],
+          "mean_predicted_value": [
+            0.2136,
+            0.3707,
+            0.5113,
+            0.5811,
+            0.621,
+            0.7818
+          ]
+        }
+      }
+    },
+    "hierarchical_bayesian_test": {
+      "n": 3560,
+      "roc_auc": 0.5194,
+      "pr_auc": 0.5052,
+      "brier_score": 0.2506
+    }
+  },
+  "fit_intent_confidence_calibration": {
+    "version": "model_v1.0",
+    "generated_at": "2026-12-13T08:10:44Z",
+    "prototype_weights": {
+      "fit_weight": 0.45,
+      "intent_weight": 0.55
+    },
+    "confidence_scaling_k": 2.5,
+    "tier_thresholds": {
+      "unclear_confidence_lt": 35.0,
+      "hot_lead_score_gte": 55.0,
+      "warm_lead_score_gte": 38.0
+    },
+    "validation_tier_calibration": {
+      "Cold": {
+        "count": 160,
+        "conversion_rate": 0.4938,
+        "avg_confidence": 58.7725
+      },
+      "Hot": {
+        "count": 9,
+        "conversion_rate": 0.5556,
+        "avg_confidence": 77.6033
+      },
+      "Unclear": {
+        "count": 3048,
+        "conversion_rate": 0.4751,
+        "avg_confidence": 24.3349
+      },
+      "Warm": {
+        "count": 526,
+        "conversion_rate": 0.5057,
+        "avg_confidence": 63.8361
+      }
+    },
+    "note": "High conversion probability does NOT equate to high confidence; insufficient evidence produces Unclear."
+  }
+}

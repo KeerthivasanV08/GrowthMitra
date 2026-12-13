@@ -1,0 +1,70 @@
+# ==========================================
+# GrowthMitra Backend .gitignore
+# Stack: Python 3.11 + FastAPI + SQLAlchemy + pytest
+# Preserves: app/, ml/, data/, migrations/, scripts/, tests/, requirements.txt, .env.example
+# IMPORTANT: Never ignore datasets (data/, *.csv, *.json, *.parquet) or ML models (*.pkl, *.pt, etc.)
+# ==========================================
+
+# Python bytecode & compiled extensions
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Python packaging & build artifacts
+build/
+dist/
+sdist/
+wheels/
+develop-eggs/
+eggs/
+.eggs/
+*.egg-info/
+*.egg
+.installed.cfg
+pip-wheel-metadata/
+*.manifest
+*.spec
+
+# Testing, linting, typing & coverage caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.nox/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+pytestdebug.log
+
+# Environment & local secret files (preserve templates)
+.env
+.env.*
+!.env.example
+!.env.template
+
+# Local development SQLite database artifacts (datasets remain tracked)
+growthmitra_local.db
+*.sqlite
+*.sqlite3
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Logs, temporary files & OS/editor artifacts
+logs/
+*.log
+*.tmp
+*.temp
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/

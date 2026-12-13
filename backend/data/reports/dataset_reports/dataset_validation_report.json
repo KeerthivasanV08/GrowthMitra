@@ -1,0 +1,763 @@
+{
+  "generated_at": "2026-12-13T08:10:15Z",
+  "data_directory": "D:\\GrowthMitra\\backend\\data\\raw\\synthetic",
+  "min_rows_required": 30000,
+  "total_datasets_expected": 21,
+  "total_datasets_present": 21,
+  "overall_status": "PASS",
+  "cross_dataset_invariant_errors": [],
+  "datasets": {
+    "businesses": {
+      "dataset_name": "businesses",
+      "filename": "businesses.csv",
+      "row_count": 32000,
+      "column_count": 18,
+      "duplicate_count": 0,
+      "missing_value_ratios": {
+        "business_id": 0.0,
+        "tenant_id": 0.0,
+        "business_name": 0.0,
+        "industry": 0.0,
+        "business_type": 0.0,
+        "state": 0.0,
+        "city": 0.0,
+        "pincode": 0.0,
+        "preferred_language": 0.0,
+        "secondary_language": 0.0,
+        "target_customer": 0.0,
+        "average_order_value": 0.0,
+        "monthly_lead_volume": 0.0,
+        "monthly_marketing_budget": 0.0,
+        "business_age_months": 0.0,
+        "created_at": 0.0,
+        "data_source": 0.0,
+        "record_version": 0.0
+      },
+      "invalid_id_count": 0,
+      "foreign_key_errors": {},
+      "data_source_distribution": {
+        "synthetic": 32000
+      },
+      "target_distribution": {},
+      "errors": [],
+      "warnings": [],
+      "validation_status": "PASS"
+    },
+    "products": {
+      "dataset_name": "products",
+      "filename": "products.csv",
+      "row_count": 32000,
+      "column_count": 17,
+      "duplicate_count": 0,
+      "missing_value_ratios": {
+        "product_id": 0.0,
+        "tenant_id": 0.0,
+        "product_name": 0.0,
+        "category": 0.0,
+        "description": 0.0,
+        "price": 0.0,
+        "discount_allowed": 0.0,
+        "maximum_discount_percentage": 0.0,
+        "minimum_margin": 0.0,
+        "available_stock": 0.0,
+        "approved_claims": 0.0,
+        "prohibited_claims": 0.0,
+        "product_language": 0.0,
+        "active": 0.0,
+        "created_at": 0.0,
+        "data_source": 0.0,
+        "record_version": 0.0
+      },
+      "invalid_id_count": 0,
+      "foreign_key_errors": {
+        "tenant_id->businesses.tenant_id": 0
+      },
+      "data_source_distribution": {
+        "synthetic": 32000
+      },
+      "target_distribution": {},
+      "errors": [],
+      "warnings": [],
+      "validation_status": "PASS"
+    },
+    "leads": {
+      "dataset_name": "leads",
+      "filename": "leads.csv",
+      "row_count": 32000,
+      "column_count": 20,
+      "duplicate_count": 0,
+      "missing_value_ratios": {
+        "lead_id": 0.0,
+        "tenant_id": 0.0,
+        "customer_id": 0.0,
+        "source": 0.0,
+        "industry": 0.0,
+        "locality": 0.0,
+        "state": 0.0,
+        "pincode": 0.0,
+        "language": 0.0,
+        "script": 0.0,
+        "requirement": 0.0,
+        "budget_min": 0.0,
+        "budget_max": 0.0,
+        "assigned_to": 0.0,
+        "created_at": 0.0,
+        "status": 0.0,
+        "consent_status": 0.0,
+        "contacted_flag": 0.0,
+        "data_source": 0.0,
+        "record_version": 0.0
+      },
+      "invalid_id_count": 0,
+      "foreign_key_errors": {
+        "tenant_id->businesses.tenant_id": 0
+      },
+      "data_source_distribution": {
+        "synthetic": 32000
+      },
+      "target_distribution": {
+        "status": {
+          "lost": 13948,
+          "won": 12818,
+          "pending": 1572,
+          "contacted": 1403,
+          "qualified": 1248,
+          "new": 1011
+        }
+      },
+      "errors": [],
+      "warnings": [],
+      "validation_status": "PASS"
+    },
+    "customer_identity": {
+      "dataset_name": "customer_identity",
+      "filename": "customer_identity.csv",
+      "row_count": 32000,
+      "column_count": 10,
+      "duplicate_count": 0,
+      "missing_value_ratios": {
+        "customer_id": 0.0,
+        "tenant_id": 0.0,
+        "lead_id": 0.0,
+        "pseudonymous_identity_key": 0.0,
+        "identity_match_group": 0.0,
+        "identity_source": 0.0,
+        "match_confidence": 0.0,
+        "created_at": 0.0,
+        "data_source": 0.0,
+        "record_version": 0.0
+      },
+      "invalid_id_count": 0,
+      "foreign_key_errors": {
+        "tenant_id->businesses.tenant_id": 0,
+        "lead_id->leads.lead_id": 0
+      },
+      "data_source_distribution": {
+        "synthetic": 32000
+      },
+      "target_distribution": {},
+      "errors": [],
+      "warnings": [],
+      "validation_status": "PASS"
+    },
+    "lead_events": {
+      "dataset_name": "lead_events",
+      "filename": "lead_events.csv",
+      "row_count": 32000,
+      "column_count": 11,
+      "duplicate_count": 0,
+      "missing_value_ratios": {
+        "event_id": 0.0,
+        "tenant_id": 0.0,
+        "lead_id": 0.0,
+        "event_type": 0.0,
+        "event_source": 0.0,
+        "event_timestamp": 0.0,
+        "event_value": 0.0,
+        "campaign_id": 0.297406,
+        "event_metadata": 0.0,
+        "data_source": 0.0,
+        "record_version": 0.0
+      },
+      "invalid_id_count": 0,
+      "foreign_key_errors": {
+        "tenant_id->businesses.tenant_id": 0,
+        "lead_id->leads.lead_id": 0
+      },
+      "data_source_distribution": {
+        "synthetic": 32000
+      },
+      "target_distribution": {},
+      "errors": [],
+      "warnings": [],
+      "validation_status": "PASS"
+    },
+    "interactions": {
+      "dataset_name": "interactions",
+      "filename": "interactions.csv",
+      "row_count": 32000,
+      "column_count": 14,
+      "duplicate_count": 0,
+      "missing_value_ratios": {
+        "interaction_id": 0.0,
+        "tenant_id": 0.0,
+        "lead_id": 0.0,
+        "interaction_type": 0.0,
+        "direction": 0.0,
+        "interaction_timestamp": 0.0,
+        "response_time_seconds": 0.0,
+        "message_language": 0.0,
+        "intent_label": 0.0,
+        "sentiment_label": 0.0,
+        "owner_id": 0.0,
+        "channel": 0.0,
+        "data_source": 0.0,
+        "record_version": 0.0
+      },
+      "invalid_id_count": 0,
+      "foreign_key_errors": {
+        "tenant_id->businesses.tenant_id": 0,
+        "lead_id->leads.lead_id": 0
+      },
+      "data_source_distribution": {
+        "synthetic": 32000
+      },
+      "target_distribution": {},
+      "errors": [],
+      "warnings": [],
+      "validation_status": "PASS"
+    },
+    "outcomes": {
+      "dataset_name": "outcomes",
+      "filename": "outcomes.csv",
+      "row_count": 32000,
+      "column_count": 12,
+      "duplicate_count": 0,
+      "missing_value_ratios": {
+        "outcome_id": 0.0,
+        "tenant_id": 0.0,
+        "lead_id": 0.0,
+        "outcome": 0.0,
+        "conversion_value": 0.0,
+        "outcome_date": 0.0,
+        "contacted_flag": 0.0,
+        "contact_probability": 0.0,
+        "outcome_source": 0.0,
+        "label_timestamp": 0.0,
+        "data_source": 0.0,
+        "record_version": 0.0
+      },
+      "invalid_id_count": 0,
+      "foreign_key_errors": {
+        "tenant_id->businesses.tenant_id": 0,
+        "lead_id->leads.lead_id": 0
+      },
+      "data_source_distribution": {
+        "synthetic": 32000
+      },
+      "target_distribution": {
+        "outcome": {
+          "lost": 13948,
+          "won": 12818,
+          "pending": 5234
+        }
+      },
+      "errors": [],
+      "warnings": [],
+      "validation_status": "PASS"
+    },
+    "relationships": {
+      "dataset_name": "relationships",
+      "filename": "relationships.csv",
+      "row_count": 32000,
+      "column_count": 10,
+      "duplicate_count": 0,
+      "missing_value_ratios": {
+        "relationship_id": 0.0,
+        "tenant_id": 0.0,
+        "source_entity_id": 0.0,
+        "target_entity_id": 0.0,
+        "relationship_type": 0.0,
+        "evidence_source": 0.0,
+        "evidence_timestamp": 0.0,
+        "confidence": 0.0,
+        "data_source": 0.0,
+        "record_version": 0.0
+      },
+      "invalid_id_count": 0,
+      "foreign_key_errors": {
+        "tenant_id->businesses.tenant_id": 0,
+        "source_entity_id->leads.lead_id": 0,
+        "target_entity_id->leads.lead_id": 0
+      },
+      "data_source_distribution": {
+        "synthetic": 32000
+      },
+      "target_distribution": {},
+      "errors": [],
+      "warnings": [],
+      "validation_status": "PASS"
+    },
+    "consent": {
+      "dataset_name": "consent",
+      "filename": "consent.csv",
+      "row_count": 32000,
+      "column_count": 13,
+      "duplicate_count": 0,
+      "missing_value_ratios": {
+        "consent_id": 0.0,
+        "tenant_id": 0.0,
+        "lead_id": 0.0,
+        "purpose": 0.0,
+        "channel": 0.0,
+        "consent_status": 0.0,
+        "consent_timestamp": 0.0,
+        "consent_method": 0.0,
+        "evidence_reference": 0.0,
+        "withdrawal_timestamp": 0.870594,
+        "policy_version": 0.0,
+        "data_source": 0.0,
+        "record_version": 0.0
+      },
+      "invalid_id_count": 0,
+      "foreign_key_errors": {
+        "tenant_id->businesses.tenant_id": 0,
+        "lead_id->leads.lead_id": 0
+      },
+      "data_source_distribution": {
+        "synthetic": 32000
+      },
+      "target_distribution": {},
+      "errors": [],
+      "warnings": [],
+      "validation_status": "PASS"
+    },
+    "audit_events": {
+      "dataset_name": "audit_events",
+      "filename": "audit_events.csv",
+      "row_count": 32000,
+      "column_count": 13,
+      "duplicate_count": 0,
+      "missing_value_ratios": {
+        "audit_id": 0.0,
+        "tenant_id": 0.0,
+        "actor_id": 0.0,
+        "actor_type": 0.0,
+        "action": 0.0,
+        "entity_type": 0.0,
+        "entity_id": 0.0,
+        "model_version": 0.0,
+        "reason_codes": 0.0,
+        "decision": 0.0,
+        "timestamp": 0.0,
+        "data_source": 0.0,
+        "record_version": 0.0
+      },
+      "invalid_id_count": 0,
+      "foreign_key_errors": {
+        "tenant_id->businesses.tenant_id": 0
+      },
+      "data_source_distribution": {
+        "synthetic": 32000
+      },
+      "target_distribution": {},
+      "errors": [],
+      "warnings": [],
+      "validation_status": "PASS"
+    },
+    "conversations": {
+      "dataset_name": "conversations",
+      "filename": "conversations.csv",
+      "row_count": 32000,
+      "column_count": 14,
+      "duplicate_count": 0,
+      "missing_value_ratios": {
+        "conversation_id": 0.0,
+        "message_id": 0.0,
+        "tenant_id": 0.0,
+        "lead_id": 0.0,
+        "sender_type": 0.0,
+        "message_text": 0.0,
+        "language": 0.0,
+        "script": 0.0,
+        "timestamp": 0.0,
+        "reply_delay_seconds": 0.0,
+        "channel": 0.0,
+        "campaign_id": 0.354719,
+        "data_source": 0.0,
+        "record_version": 0.0
+      },
+      "invalid_id_count": 0,
+      "foreign_key_errors": {
+        "tenant_id->businesses.tenant_id": 0,
+        "lead_id->leads.lead_id": 0
+      },
+      "data_source_distribution": {
+        "synthetic": 32000
+      },
+      "target_distribution": {},
+      "errors": [],
+      "warnings": [],
+      "validation_status": "PASS"
+    },
+    "followup_labels": {
+      "dataset_name": "followup_labels",
+      "filename": "followup_labels.csv",
+      "row_count": 32000,
+      "column_count": 10,
+      "duplicate_count": 0,
+      "missing_value_ratios": {
+        "label_id": 0.0,
+        "message_id": 0.0,
+        "fatigue_label": 0.0,
+        "disengagement_label": 0.0,
+        "intent_label": 0.0,
+        "recommended_action": 0.0,
+        "reviewer": 0.0,
+        "annotation_source": 0.0,
+        "data_source": 0.0,
+        "record_version": 0.0
+      },
+      "invalid_id_count": 0,
+      "foreign_key_errors": {
+        "message_id->conversations.message_id": 0
+      },
+      "data_source_distribution": {
+        "synthetic": 32000
+      },
+      "target_distribution": {
+        "fatigue_label": {
+          "low": 21605,
+          "medium": 7945,
+          "high": 2450
+        },
+        "recommended_action": {
+          "continue": 21605,
+          "slow_down": 5262,
+          "value_only": 2683,
+          "pause": 1905,
+          "stop": 545
+        }
+      },
+      "errors": [],
+      "warnings": [],
+      "validation_status": "PASS"
+    },
+    "brand_stories": {
+      "dataset_name": "brand_stories",
+      "filename": "brand_stories.csv",
+      "row_count": 32000,
+      "column_count": 11,
+      "duplicate_count": 0,
+      "missing_value_ratios": {
+        "story_id": 0.0,
+        "tenant_id": 0.0,
+        "story_type": 0.0,
+        "story_text": 0.0,
+        "language": 0.0,
+        "tone": 0.0,
+        "approved_flag": 0.0,
+        "consent_reference": 0.177125,
+        "created_at": 0.0,
+        "data_source": 0.0,
+        "record_version": 0.0
+      },
+      "invalid_id_count": 0,
+      "foreign_key_errors": {
+        "tenant_id->businesses.tenant_id": 0
+      },
+      "data_source_distribution": {
+        "synthetic": 32000
+      },
+      "target_distribution": {},
+      "errors": [],
+      "warnings": [],
+      "validation_status": "PASS"
+    },
+    "content_posts": {
+      "dataset_name": "content_posts",
+      "filename": "content_posts.csv",
+      "row_count": 32000,
+      "column_count": 18,
+      "duplicate_count": 0,
+      "missing_value_ratios": {
+        "post_id": 0.0,
+        "tenant_id": 0.0,
+        "campaign_id": 0.0,
+        "caption": 0.0,
+        "content_language": 0.0,
+        "content_angle": 0.0,
+        "content_pillar": 0.0,
+        "novelty_score": 0.0,
+        "similarity_score": 0.0,
+        "claim_check_status": 0.0,
+        "approval_status": 0.0,
+        "published_at": 0.0,
+        "impressions": 0.0,
+        "clicks": 0.0,
+        "leads_generated": 0.0,
+        "sales_generated": 0.0,
+        "data_source": 0.0,
+        "record_version": 0.0
+      },
+      "invalid_id_count": 0,
+      "foreign_key_errors": {
+        "tenant_id->businesses.tenant_id": 0,
+        "campaign_id->campaigns.campaign_id": 0
+      },
+      "data_source_distribution": {
+        "synthetic": 32000
+      },
+      "target_distribution": {},
+      "errors": [],
+      "warnings": [],
+      "validation_status": "PASS"
+    },
+    "content_market_reference": {
+      "dataset_name": "content_market_reference",
+      "filename": "content_market_reference.csv",
+      "row_count": 32000,
+      "column_count": 11,
+      "duplicate_count": 0,
+      "missing_value_ratios": {
+        "reference_id": 0.0,
+        "industry": 0.0,
+        "content_text": 0.0,
+        "language": 0.0,
+        "content_angle": 0.0,
+        "source_type": 0.0,
+        "licence": 0.0,
+        "source_reference": 0.0,
+        "embedding_version": 0.0,
+        "data_source": 0.0,
+        "record_version": 0.0
+      },
+      "invalid_id_count": 0,
+      "foreign_key_errors": {},
+      "data_source_distribution": {
+        "synthetic": 32000
+      },
+      "target_distribution": {},
+      "errors": [],
+      "warnings": [],
+      "validation_status": "PASS"
+    },
+    "social_calendar": {
+      "dataset_name": "social_calendar",
+      "filename": "social_calendar.csv",
+      "row_count": 32000,
+      "column_count": 12,
+      "duplicate_count": 0,
+      "missing_value_ratios": {
+        "calendar_id": 0.0,
+        "event_name": 0.0,
+        "event_date": 0.0,
+        "event_type": 0.0,
+        "region": 0.0,
+        "state": 0.0,
+        "business_relevance": 0.0,
+        "recommended_content_pillar": 0.0,
+        "language": 0.0,
+        "source_reference": 0.0,
+        "data_source": 0.0,
+        "record_version": 0.0
+      },
+      "invalid_id_count": 0,
+      "foreign_key_errors": {},
+      "data_source_distribution": {
+        "synthetic": 31981,
+        "curated_public_calendar": 19
+      },
+      "target_distribution": {},
+      "errors": [],
+      "warnings": [],
+      "validation_status": "PASS"
+    },
+    "campaigns": {
+      "dataset_name": "campaigns",
+      "filename": "campaigns.csv",
+      "row_count": 32000,
+      "column_count": 13,
+      "duplicate_count": 0,
+      "missing_value_ratios": {
+        "campaign_id": 0.0,
+        "tenant_id": 0.0,
+        "campaign_name": 0.0,
+        "objective": 0.0,
+        "budget": 0.0,
+        "start_date": 0.0,
+        "end_date": 0.0,
+        "channel": 0.0,
+        "target_language": 0.0,
+        "holdout_percentage": 0.0,
+        "campaign_status": 0.0,
+        "data_source": 0.0,
+        "record_version": 0.0
+      },
+      "invalid_id_count": 0,
+      "foreign_key_errors": {
+        "tenant_id->businesses.tenant_id": 0
+      },
+      "data_source_distribution": {
+        "synthetic": 32000
+      },
+      "target_distribution": {},
+      "errors": [],
+      "warnings": [],
+      "validation_status": "PASS"
+    },
+    "campaign_assignments": {
+      "dataset_name": "campaign_assignments",
+      "filename": "campaign_assignments.csv",
+      "row_count": 32000,
+      "column_count": 12,
+      "duplicate_count": 0,
+      "missing_value_ratios": {
+        "assignment_id": 0.0,
+        "tenant_id": 0.0,
+        "campaign_id": 0.0,
+        "lead_id": 0.0,
+        "group_assignment": 0.0,
+        "assignment_timestamp": 0.0,
+        "eligibility_status": 0.0,
+        "consent_check_status": 0.0,
+        "randomization_seed": 0.0,
+        "assignment_probability": 0.0,
+        "data_source": 0.0,
+        "record_version": 0.0
+      },
+      "invalid_id_count": 0,
+      "foreign_key_errors": {
+        "tenant_id->businesses.tenant_id": 0,
+        "campaign_id->campaigns.campaign_id": 0,
+        "lead_id->leads.lead_id": 0
+      },
+      "data_source_distribution": {
+        "synthetic": 32000
+      },
+      "target_distribution": {
+        "group_assignment": {
+          "treatment": 19697,
+          "ineligible": 8404,
+          "control": 3899
+        }
+      },
+      "errors": [],
+      "warnings": [],
+      "validation_status": "PASS"
+    },
+    "campaign_events": {
+      "dataset_name": "campaign_events",
+      "filename": "campaign_events.csv",
+      "row_count": 45650,
+      "column_count": 11,
+      "duplicate_count": 0,
+      "missing_value_ratios": {
+        "event_id": 0.0,
+        "tenant_id": 0.0,
+        "campaign_id": 0.0,
+        "lead_id": 0.0,
+        "event_type": 0.0,
+        "event_timestamp": 0.0,
+        "tracking_code": 0.0,
+        "channel": 0.0,
+        "attributed_revenue": 0.0,
+        "data_source": 0.0,
+        "record_version": 0.0
+      },
+      "invalid_id_count": 0,
+      "foreign_key_errors": {
+        "tenant_id->businesses.tenant_id": 0,
+        "campaign_id->campaigns.campaign_id": 0,
+        "lead_id->leads.lead_id": 0
+      },
+      "data_source_distribution": {
+        "synthetic": 45650
+      },
+      "target_distribution": {},
+      "errors": [],
+      "warnings": [],
+      "validation_status": "PASS"
+    },
+    "sales": {
+      "dataset_name": "sales",
+      "filename": "sales.csv",
+      "row_count": 32000,
+      "column_count": 12,
+      "duplicate_count": 0,
+      "missing_value_ratios": {
+        "sale_id": 0.0,
+        "tenant_id": 0.0,
+        "lead_id": 0.0,
+        "campaign_id": 0.249094,
+        "transaction_date": 0.0,
+        "amount": 0.0,
+        "payment_reference_hash": 0.0,
+        "coupon_code": 0.659344,
+        "attribution_source": 0.0,
+        "verification_status": 0.0,
+        "data_source": 0.0,
+        "record_version": 0.0
+      },
+      "invalid_id_count": 0,
+      "foreign_key_errors": {
+        "tenant_id->businesses.tenant_id": 0,
+        "lead_id->leads.lead_id": 0
+      },
+      "data_source_distribution": {
+        "synthetic": 32000
+      },
+      "target_distribution": {},
+      "errors": [],
+      "warnings": [],
+      "validation_status": "PASS"
+    },
+    "language_samples": {
+      "dataset_name": "language_samples",
+      "filename": "language_samples.csv",
+      "row_count": 32000,
+      "column_count": 13,
+      "duplicate_count": 0,
+      "missing_value_ratios": {
+        "sample_id": 0.0,
+        "text": 0.0,
+        "language": 0.0,
+        "script": 0.0,
+        "intent": 0.0,
+        "sentiment": 0.0,
+        "code_mixed_flag": 0.0,
+        "transliteration": 0.0,
+        "annotation_source": 0.0,
+        "reviewer_status": 0.0,
+        "split": 0.0,
+        "data_source": 0.0,
+        "record_version": 0.0
+      },
+      "invalid_id_count": 0,
+      "foreign_key_errors": {},
+      "data_source_distribution": {
+        "synthetic": 32000
+      },
+      "target_distribution": {
+        "intent": {
+          "product_enquiry": 5153,
+          "price_enquiry": 5069,
+          "purchase_intent": 4130,
+          "general_information": 3788,
+          "appointment": 3668,
+          "support": 3547,
+          "defer": 3467,
+          "unsubscribe": 3178
+        },
+        "sentiment": {
+          "neutral": 13646,
+          "positive": 12015,
+          "negative": 6339
+        }
+      },
+      "errors": [],
+      "warnings": [],
+      "validation_status": "PASS"
+    }
+  }
+}

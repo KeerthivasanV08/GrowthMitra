@@ -1,0 +1,7 @@
+{
+  "version": "model_v1.0",
+  "local_runtime_embedder": "tfidf_svd_128_v1",
+  "sentence_transformer_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "embedding_dim": 128,
+  "artifact_path": "D:\\GrowthMitra\\backend\\data\\artifacts\\content\\content_embedder.pkl"
+}

@@ -1,0 +1,17 @@
+{
+  "evaluated_at": "2026-12-13T08:04:55Z",
+  "prior_provenance": "prototype_synthetic_priors_from_train_split",
+  "disclaimer": "Prototype priors derived from synthetic MSME training split; not real-world empirical market benchmarks.",
+  "validation": {
+    "n": 3743,
+    "roc_auc": 0.494,
+    "pr_auc": 0.48,
+    "brier_score": 0.2517
+  },
+  "test": {
+    "n": 3560,
+    "roc_auc": 0.5194,
+    "pr_auc": 0.5052,
+    "brier_score": 0.2506
+  }
+}

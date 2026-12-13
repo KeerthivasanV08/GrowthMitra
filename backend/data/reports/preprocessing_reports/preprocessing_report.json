@@ -1,0 +1,88 @@
+{
+  "generated_at": "2026-12-13T08:10:16Z",
+  "domains": {
+    "lead_scoring_prep": {
+      "leads_missingness": {
+        "total_rows": 32000,
+        "columns_with_missing": {}
+      },
+      "lead_budget_outliers": {
+        "budget_min": 1347,
+        "budget_max": 1391
+      },
+      "entity_resolution": {
+        "total_leads_resolved": 32000,
+        "unique_customers": 26880,
+        "unique_identity_groups": 26880,
+        "manual_review_flagged": 12730,
+        "conflicting_identity_groups": 0,
+        "resolution_policy": "protected_hash_or_exact_id_only_never_name_locality_only"
+      }
+    },
+    "account_graph": {
+      "total_relationships": 32000,
+      "consented_eligible_edges": 17375
+    },
+    "followup": {
+      "rows": 32000
+    },
+    "language": {
+      "rows": 32000,
+      "splits": {
+        "train": 22358,
+        "test": 4897,
+        "val": 4745
+      },
+      "languages": {
+        "English": 6972,
+        "Hinglish": 6446,
+        "Tanglish": 6381,
+        "Hindi": 6213,
+        "Tamil": 5988
+      }
+    },
+    "content": {
+      "products": 32000,
+      "approved_brand_stories": 26332,
+      "content_posts": 32000,
+      "market_reference": 32000
+    },
+    "social_planner": {
+      "calendar_events": 32000
+    },
+    "campaigns": {
+      "campaigns": 32000,
+      "assignments": 32000,
+      "group_distribution": {
+        "treatment": 19697,
+        "ineligible": 8404,
+        "control": 3899
+      }
+    },
+    "analytics": {
+      "sales_rows": 32000,
+      "total_inr_sales": 239828909.64,
+      "outcomes_distribution": {
+        "lost": 13948,
+        "won": 12818,
+        "pending": 5234
+      }
+    }
+  },
+  "public_datasets": {
+    "bank_marketing": {
+      "status": "processed",
+      "source_file": "D:\\GrowthMitra\\backend\\data\\raw\\public\\bank_marketing\\bank\\bank-full.csv",
+      "output_file": "D:\\GrowthMitra\\backend\\data\\processed\\campaigns\\bank_marketing_clean.csv",
+      "original_row_count": 45211,
+      "processed_row_count": 45211,
+      "positive_rate": 0.117,
+      "leakage_note": "duration column retained only for post-call analysis; excluded from pre-call scoring.",
+      "processed_at": "2026-12-13T08:10:33Z"
+    },
+    "online_retail": {
+      "status": "missing",
+      "reason": "Online Retail file not found in data/raw/public/online_retail"
+    }
+  }
+}

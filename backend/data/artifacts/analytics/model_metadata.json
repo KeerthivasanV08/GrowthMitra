@@ -1,0 +1,25 @@
+{
+  "model_name": "causal_uplift_and_attribution_engine",
+  "version": "model_v1.0",
+  "algorithm": "Randomized Holdout Uplift + Newcombe-Wilson CI + Offline-to-Online Attribution",
+  "training_timestamp": "2026-12-13T08:10:49Z",
+  "evaluation_metrics": {
+    "treatment_conversions": 2801,
+    "control_conversions": 301,
+    "treatment_cr": 0.1422,
+    "control_cr": 0.0772,
+    "incremental_lift": 0.065,
+    "relative_lift_pct": 84.2,
+    "standard_error": 0.00495,
+    "wald_95_ci": [
+      0.0553,
+      0.0747
+    ],
+    "newcombe_wilson_95_ci": [
+      0.055,
+      0.0744
+    ],
+    "two_sided_p_value": 0.0
+  },
+  "artifact_path": "D:\\GrowthMitra\\backend\\data\\artifacts\\analytics\\experiment_config.json"
+}

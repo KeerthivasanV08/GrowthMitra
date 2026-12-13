@@ -1,0 +1,26 @@
+{
+  "version": "model_v1.0",
+  "prototype_weights": {
+    "reply_delay": 0.25,
+    "message_volume": 0.2,
+    "repeated_unanswered": 0.2,
+    "deferral_signal": 0.2,
+    "channel_switch": 0.15
+  },
+  "prototype_thresholds": {
+    "0_29": "continue",
+    "30_49": "slow_down",
+    "50_69": "value_only",
+    "70_84": "pause",
+    "85_100": "stop"
+  },
+  "hard_compliance_rules": {
+    "withdrawn_consent": "block",
+    "missing_consent": "block",
+    "opt_out": "suppress",
+    "quiet_hours_ist": "21:00-9:00",
+    "weekly_contact_cap": 3,
+    "owner_approval_required": true
+  },
+  "note": "Thresholds are prototype values subject to MSME pilot calibration. Compliance rules cannot be overridden by ML."
+}

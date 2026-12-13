@@ -1,0 +1,49 @@
+{
+  "generated_at": "2026-12-13T08:10:37Z",
+  "output_path": "D:\\GrowthMitra\\backend\\data\\processed\\lead_scoring\\lead_features.csv",
+  "total_confirmed_rows": 26766,
+  "pending_excluded_rows": 5234,
+  "leakage_checks": {
+    "status": "PASS",
+    "errors": [],
+    "customer_overlap_train_val": 0,
+    "customer_overlap_train_test": 0,
+    "customer_overlap_val_test": 0,
+    "identity_group_overlap_train_test": 0
+  },
+  "splits": {
+    "train": {
+      "row_count": 19463,
+      "positive_class_count": 9267,
+      "negative_class_count": 10196,
+      "positive_rate": 0.4761,
+      "date_min": "2024-01-08T04:33:07Z",
+      "date_max": "2026-04-03T08:09:28Z",
+      "data_source_distribution": {
+        "synthetic": 19463
+      }
+    },
+    "val": {
+      "row_count": 3743,
+      "positive_class_count": 1798,
+      "negative_class_count": 1945,
+      "positive_rate": 0.4804,
+      "date_min": "2025-06-05T16:03:24Z",
+      "date_max": "2026-04-03T03:44:46Z",
+      "data_source_distribution": {
+        "synthetic": 3743
+      }
+    },
+    "test": {
+      "row_count": 3560,
+      "positive_class_count": 1753,
+      "negative_class_count": 1807,
+      "positive_rate": 0.4924,
+      "date_min": "2025-09-07T16:16:06Z",
+      "date_max": "2026-04-03T04:58:57Z",
+      "data_source_distribution": {
+        "synthetic": 3560
+      }
+    }
+  }
+}

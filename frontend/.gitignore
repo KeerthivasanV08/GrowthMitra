@@ -1,0 +1,46 @@
+# ==========================================
+# GrowthMitra Frontend .gitignore
+# Stack: Vite + React + TypeScript + Tailwind CSS + ESLint
+# Preserves: package.json, package-lock.json, tsconfig*.json, src/, public/, README.md, .env.example
+# ==========================================
+
+# Dependencies
+node_modules/
+
+# Build outputs & TypeScript incremental cache
+dist/
+dist-ssr/
+*.tsbuildinfo
+
+# Tooling & test caches
+.vite/
+.eslintcache
+coverage/
+
+# Environment & local secret files (preserve templates)
+.env
+.env.*
+!.env.example
+!.env.template
+*.local
+
+# Logs & debug output
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Editor & OS-generated files
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?

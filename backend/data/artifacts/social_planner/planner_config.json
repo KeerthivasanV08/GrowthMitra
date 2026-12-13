@@ -1,0 +1,101 @@
+{
+  "model_name": "social_content_planner_optimizer",
+  "version": "model_v1.0",
+  "formula": "P = 0.30R + 0.25D + 0.20F + 0.15H + 0.10O",
+  "weights": {
+    "business_relevance": 0.3,
+    "angle_diversity": 0.25,
+    "festival_relevance": 0.2,
+    "historical_slot": 0.15,
+    "outcome_quality": 0.1
+  },
+  "constraints": [
+    "posting_frequency_cap",
+    "angle_pillar_diversity",
+    "language_preference",
+    "downstream_outcome_weighted"
+  ],
+  "generated_at": "2026-12-13T08:06:20Z",
+  "sample_14day_plan": [
+    {
+      "slot_date": "2026-08-10",
+      "tenant_id": "TEN_000001",
+      "industry": "Boutique",
+      "language": "Tamil",
+      "recommended_pillar": "story",
+      "planning_score": 0.8449,
+      "event_hook": "[Synthetic] Hubballi Boutique Local Chamber Small-Business Fair",
+      "event_data_source": "synthetic"
+    },
+    {
+      "slot_date": "2026-08-11",
+      "tenant_id": "TEN_000001",
+      "industry": "Boutique",
+      "language": "Tamil",
+      "recommended_pillar": "education",
+      "planning_score": 0.8795,
+      "event_hook": "[Synthetic] Mumbai Agriculture Smart Buyer Education Live Session",
+      "event_data_source": "synthetic"
+    },
+    {
+      "slot_date": "2026-08-12",
+      "tenant_id": "TEN_000001",
+      "industry": "Boutique",
+      "language": "Tamil",
+      "recommended_pillar": "product",
+      "planning_score": 0.909,
+      "event_hook": "[Synthetic] Hyderabad Beauty Artisan Behind-the-Scenes Open House",
+      "event_data_source": "synthetic"
+    },
+    {
+      "slot_date": "2026-08-13",
+      "tenant_id": "TEN_000001",
+      "industry": "Boutique",
+      "language": "Tamil",
+      "recommended_pillar": "proof",
+      "planning_score": 0.8856,
+      "event_hook": "[Synthetic] Saket Agriculture Artisan Behind-the-Scenes Open House",
+      "event_data_source": "synthetic"
+    },
+    {
+      "slot_date": "2026-08-14",
+      "tenant_id": "TEN_000001",
+      "industry": "Boutique",
+      "language": "Tamil",
+      "recommended_pillar": "story",
+      "planning_score": 0.8674,
+      "event_hook": "[Synthetic] Lucknow Beauty Monsoon Readiness Checkup Camp",
+      "event_data_source": "synthetic"
+    },
+    {
+      "slot_date": "2026-08-15",
+      "tenant_id": "TEN_000001",
+      "industry": "Boutique",
+      "language": "Tamil",
+      "recommended_pillar": "education",
+      "planning_score": 0.902,
+      "event_hook": "[Synthetic] Bengaluru Local Retail Monthly Customer Loyalty & Referral Week",
+      "event_data_source": "synthetic"
+    },
+    {
+      "slot_date": "2026-08-16",
+      "tenant_id": "TEN_000001",
+      "industry": "Boutique",
+      "language": "Tamil",
+      "recommended_pillar": "product",
+      "planning_score": 0.8865,
+      "event_hook": "[Synthetic] Warangal Education Wedding & Festive Pre-Booking Drive",
+      "event_data_source": "synthetic"
+    },
+    {
+      "slot_date": "2026-08-17",
+      "tenant_id": "TEN_000001",
+      "industry": "Boutique",
+      "language": "Tamil",
+      "recommended_pillar": "proof",
+      "planning_score": 0.7936,
+      "event_hook": "[Synthetic] Warangal D2C Food Local Chamber Small-Business Fair",
+      "event_data_source": "synthetic"
+    }
+  ]
+}

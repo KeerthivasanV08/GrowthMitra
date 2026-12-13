@@ -1,0 +1,9 @@
+{
+  "version": "model_v1.0",
+  "default_holdout_percentage": 0.2,
+  "interval_methods": [
+    "wald_1.96_se",
+    "newcombe_wilson_score"
+  ],
+  "requires_consent_preflight": true
+}

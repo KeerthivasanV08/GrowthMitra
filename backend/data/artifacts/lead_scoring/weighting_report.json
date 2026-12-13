@@ -1,0 +1,20 @@
+{
+  "generated_at": "2026-12-13T08:05:09Z",
+  "total_records": 26766,
+  "treated_contacted_rate": 0.6793,
+  "propensity_roc_auc": 0.6791,
+  "propensity_range": [
+    0.3555,
+    0.8592
+  ],
+  "overlap_positivity_violations_lt5pct_gt95pct": 0,
+  "extreme_stabilized_weights_gt10": 0,
+  "effective_sample_size": 24313.0,
+  "ess_ratio": 0.9084,
+  "stabilized_weight_summary": {
+    "min": 0.5054,
+    "median": 0.8577,
+    "max": 2.1754
+  },
+  "caveat": "IPW reduces observed selection bias under ignorability; unobserved confounders remain possible without owner-approved exploration samples."
+}

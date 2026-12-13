@@ -1,0 +1,22 @@
+{
+  "model_name": "hierarchical_bayesian_prior_transfer",
+  "version": "model_v1.0",
+  "algorithm": "Hierarchical Beta-Binomial Conjugate Prior Transfer",
+  "dataset_version": "1.0.0",
+  "feature_version": "feat_v1.0",
+  "training_timestamp": "2026-12-13T08:04:55Z",
+  "assumptions": [
+    "Prototype priors estimated on synthetic train split with configurable pseudo-counts (global=20, industry=15, region=12, cell=10).",
+    "Does not assert real-world industry conversion rates."
+  ],
+  "target": "converted",
+  "evaluation_metrics": {
+    "n": 3560,
+    "roc_auc": 0.5194,
+    "pr_auc": 0.5052,
+    "brier_score": 0.2506
+  },
+  "limitations": [
+    "Cold-start estimates rely on aggregate industry/region priors until >=15 confirmed tenant outcomes are observed."
+  ]
+}

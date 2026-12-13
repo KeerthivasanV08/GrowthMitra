@@ -1,0 +1,92 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 150 13% 97%;
+    --foreground: 158 15% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 158 15% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 158 15% 11%;
+    --primary: 158 64% 25%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 148 32% 94%;
+    --secondary-foreground: 158 25% 20%;
+    --muted: 150 14% 95%;
+    --muted-foreground: 155 6% 42%;
+    --accent: 148 40% 92%;
+    --accent-foreground: 158 40% 18%;
+    --destructive: 0 45% 55%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 150 13% 90%;
+    --input: 150 13% 88%;
+    --ring: 158 64% 25%;
+    --chart-1: 158 64% 25%;
+    --chart-2: 38 63% 60%;
+    --chart-3: 149 45% 38%;
+    --chart-4: 208 40% 47%;
+    --chart-5: 0 45% 55%;
+    --radius: 0.625rem;
+
+    --success: 158 58% 33%;
+    --warning: 38 63% 49%;
+    --danger: 0 45% 55%;
+    --info: 208 40% 47%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-feature-settings: "cv11", "ss01";
+    font-variation-settings: "opsz" 32;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-semibold tracking-tight;
+    line-height: 1.2;
+  }
+}
+
+@layer components {
+  .card-surface {
+    @apply bg-card border border-border rounded-xl;
+  }
+  .section-title {
+    @apply text-sm font-semibold text-foreground;
+  }
+}
+
+/* subtle entrance animation, restrained */
+@keyframes gm-fade-up {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.gm-animate-in {
+  animation: gm-fade-up 0.3s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gm-animate-in {
+    animation: none;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* visible focus for keyboard users */
+:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+}

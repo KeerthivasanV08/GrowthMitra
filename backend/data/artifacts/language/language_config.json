@@ -1,0 +1,25 @@
+{
+  "version": "model_v1.0",
+  "supported_languages": [
+    "English",
+    "Hindi",
+    "Tamil",
+    "Hinglish",
+    "Tanglish"
+  ],
+  "supported_scripts": [
+    "Latin",
+    "Devanagari",
+    "Tamil",
+    "Mixed_Tamil_Latin",
+    "Mixed_Devanagari_Latin"
+  ],
+  "recommended_pretrained_models": {
+    "language_id": "AI4Bharat/IndicLID",
+    "multilingual_encoder": "google/muril-base-cased",
+    "translation_adapter": "ai4bharat/indictrans2-en-indic-1B",
+    "speech_asr_tts": "BHASHINI (credentials required)"
+  },
+  "bhashini_configured": false,
+  "note": "English translation alone does not confer native cultural/code-mixed intent understanding."
+}

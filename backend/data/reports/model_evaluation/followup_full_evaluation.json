@@ -1,0 +1,31 @@
+{
+  "evaluated_at": "2026-12-13T08:10:46Z",
+  "compliance_override_checks": {
+    "withdrawn_consent_blocked": true,
+    "quiet_hours_blocked": true,
+    "deterministic_unsubscribe_suppressed": true
+  },
+  "high_fatigue_probe": {
+    "fatigue_score": 93.67,
+    "recommended_action": "stop",
+    "components": {
+      "D": 1.0,
+      "M": 0.833,
+      "R": 1.0,
+      "V": 1.0,
+      "S": 0.8
+    }
+  },
+  "classifier_evaluation": {
+    "model_name": "followup_fatigue_governor_and_classifier",
+    "version": "model_v1.0",
+    "algorithm": "Deterministic Compliance Guard + Weighted Rule Fatigue Engine + LogisticRegression Classifier",
+    "training_timestamp": "2026-12-13T08:05:54Z",
+    "train_rows": 25550,
+    "test_rows": 6450,
+    "evaluation_metrics": {
+      "test_fatigue_macro_f1": 0.9812
+    },
+    "artifact_path": "D:\\GrowthMitra\\backend\\data\\artifacts\\followup\\fatigue_classifier.pkl"
+  }
+}

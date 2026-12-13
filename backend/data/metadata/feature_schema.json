@@ -1,0 +1,38 @@
+{
+  "feature_version": "feat_v1.0",
+  "updated_at": "2026-12-13T08:10:37Z",
+  "lead_scoring_features": [
+    "business_industry",
+    "business_region",
+    "lead_source",
+    "lead_budget",
+    "product_fit",
+    "enquiry_count",
+    "price_request_count",
+    "quotation_request_count",
+    "brochure_request_count",
+    "callback_request_count",
+    "days_since_last_interaction",
+    "average_response_time",
+    "median_response_time",
+    "reply_rate",
+    "engagement_frequency",
+    "purchase_history",
+    "referral_signal",
+    "source_quality",
+    "locality_group",
+    "language_group",
+    "contacted_flag"
+  ],
+  "target": "converted",
+  "excluded_from_features": [
+    "conversion_value",
+    "final_status",
+    "future_sales_amount",
+    "label_timestamp",
+    "outcome",
+    "outcome_date",
+    "status"
+  ],
+  "total_rows": 26766
+}

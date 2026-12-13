@@ -1,0 +1,26 @@
+{
+  "generated_at": "2026-12-13T08:05:09Z",
+  "covariate_balance_smd": {
+    "lead_budget": {
+      "smd_before": 0.0478,
+      "smd_after": 0.0004,
+      "balanced_after_ipw": true
+    },
+    "product_fit": {
+      "smd_before": 0.0562,
+      "smd_after": 0.0007,
+      "balanced_after_ipw": true
+    },
+    "source_quality": {
+      "smd_before": 0.6293,
+      "smd_after": 0.0008,
+      "balanced_after_ipw": true
+    },
+    "purchase_history": {
+      "smd_before": 0.0092,
+      "smd_after": 0.0043,
+      "balanced_after_ipw": true
+    }
+  },
+  "all_numeric_balanced_lt_0_1": true
+}

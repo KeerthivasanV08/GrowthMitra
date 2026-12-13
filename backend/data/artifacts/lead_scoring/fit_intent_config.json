@@ -1,0 +1,37 @@
+{
+  "version": "model_v1.0",
+  "generated_at": "2026-12-13T08:10:44Z",
+  "prototype_weights": {
+    "fit_weight": 0.45,
+    "intent_weight": 0.55
+  },
+  "confidence_scaling_k": 2.5,
+  "tier_thresholds": {
+    "unclear_confidence_lt": 35.0,
+    "hot_lead_score_gte": 55.0,
+    "warm_lead_score_gte": 38.0
+  },
+  "validation_tier_calibration": {
+    "Cold": {
+      "count": 160,
+      "conversion_rate": 0.4938,
+      "avg_confidence": 58.7725
+    },
+    "Hot": {
+      "count": 9,
+      "conversion_rate": 0.5556,
+      "avg_confidence": 77.6033
+    },
+    "Unclear": {
+      "count": 3048,
+      "conversion_rate": 0.4751,
+      "avg_confidence": 24.3349
+    },
+    "Warm": {
+      "count": 526,
+      "conversion_rate": 0.5057,
+      "avg_confidence": 63.8361
+    }
+  },
+  "note": "High conversion probability does NOT equate to high confidence; insufficient evidence produces Unclear."
+}

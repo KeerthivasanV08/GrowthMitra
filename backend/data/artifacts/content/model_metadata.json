@@ -1,0 +1,19 @@
+{
+  "model_name": "content_embedding_and_novelty_engine",
+  "version": "model_v1.0",
+  "algorithm": "L2-Normalized TF-IDF + SVD Embeddings (with SentenceTransformer adapter)",
+  "training_timestamp": "2026-12-13T08:06:18Z",
+  "evaluation_metrics": {
+    "evaluated_at": "2026-12-13T08:06:18Z",
+    "evaluated_posts": 4000,
+    "market_reference_size": 4000,
+    "mean_novelty_vs_market": 67.85,
+    "p10_novelty_vs_market": 46.19,
+    "mean_novelty_vs_own_posts": 96.66,
+    "low_novelty_flagged_lt_35": 112
+  },
+  "artifact_path": "D:\\GrowthMitra\\backend\\data\\artifacts\\content\\content_embedder.pkl",
+  "limitations": [
+    "Novelty score reflects lexical/semantic cosine distance within indexed corpus, not legal copyright clearance."
+  ]
+}

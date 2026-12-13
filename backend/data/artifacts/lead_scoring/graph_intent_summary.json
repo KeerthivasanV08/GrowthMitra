@@ -1,0 +1,16 @@
+{
+  "generated_at": "2026-12-13T08:10:41Z",
+  "total_consented_edges_used": 16766,
+  "graph_nodes": 18117,
+  "graph_edges": 16766,
+  "leads_with_nonzero_graph_intent": 8451,
+  "mean_graph_intent_when_connected": 0.0032,
+  "decay_lambda": 0.03,
+  "neo4j_configured": false,
+  "cypher_import_statements": [
+    "CREATE CONSTRAINT lead_id_unique IF NOT EXISTS FOR (p:Person) REQUIRE p.lead_id IS UNIQUE",
+    "CREATE CONSTRAINT tenant_id_unique IF NOT EXISTS FOR (b:Business) REQUIRE b.tenant_id IS UNIQUE",
+    "\n    UNWIND $rows AS row\n    MERGE (src:Person {lead_id: row.source_entity_id})\n    ON CREATE SET src.tenant_id = row.tenant_id, src.customer_id = row.source_customer_id\n    MERGE (tgt:Person {lead_id: row.target_entity_id})\n    ON CREATE SET tgt.tenant_id = row.tenant_id, tgt.customer_id = row.target_customer_id\n    MERGE (src)-[r:ACCOUNT_LINK {relationship_id: row.relationship_id}]->(tgt)\n    SET r.relationship_type = row.relationship_type,\n        r.confidence = toFloat(row.confidence),\n        r.evidence_source = row.evidence_source,\n        r.evidence_timestamp = datetime(row.evidence_timestamp)\n    "
+  ],
+  "cypher_intent_query": "MATCH (target:Person {lead_id: $lead_id})-[r]-(neighbor:Person)\nWHERE r.confidence >= $min_confidence\nRETURN neighbor.lead_id AS neighbor_id,\n       r.relationship_type AS relationship_type,\n       r.confidence AS weight,\n       neighbor.intent_signal AS neighbor_intent,\n       duration.inDays(r.evidence_timestamp, datetime()).days AS age_days"
+}

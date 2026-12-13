@@ -1,0 +1,54 @@
+{
+  "evaluated_at": "2026-12-13T08:10:49Z",
+  "causal_methodology": "Randomized Holdout Experiment (Seeded Treatment vs Control)",
+  "sample_sizes": {
+    "eligible_treatment_n": 19697,
+    "eligible_control_n": 3899,
+    "ineligible_excluded_n": 8404
+  },
+  "conversion_uplift": {
+    "treatment_conversions": 2801,
+    "control_conversions": 301,
+    "treatment_cr": 0.1422,
+    "control_cr": 0.0772,
+    "incremental_lift": 0.065,
+    "relative_lift_pct": 84.2,
+    "standard_error": 0.00495,
+    "wald_95_ci": [
+      0.0553,
+      0.0747
+    ],
+    "newcombe_wilson_95_ci": [
+      0.055,
+      0.0744
+    ],
+    "two_sided_p_value": 0.0
+  },
+  "revenue_uplift_inr": {
+    "treatment_total_revenue": 23304641.73,
+    "control_total_revenue": 2346900.17,
+    "incremental_revenue_inr": 11448552.31
+  },
+  "offline_to_online_attribution": {
+    "treatment_online_conversions": 1737,
+    "treatment_offline_conversions": 1064,
+    "control_online_conversions": 170,
+    "control_offline_conversions": 131
+  },
+  "randomization_balance_check": {
+    "treatment_mean_budget": 9158.4,
+    "control_mean_budget": 9054.86,
+    "treatment_whatsapp_share": 0.3603,
+    "control_whatsapp_share": 0.3562,
+    "balanced": true
+  },
+  "attribution_epistemology": {
+    "randomized_incremental_lift": "Measured exclusively via treatment vs control holdout difference.",
+    "observed_attribution": "Direct tracking code / coupon matches (does not imply causality on its own).",
+    "correlation": "Non-randomized engagement trends (never reported as causal uplift)."
+  },
+  "limitations": [
+    "Offline conversions without tracking codes or coupon redemptions remain partially unobserved.",
+    "Results reflect synthetic holdout simulation; real MSME campaigns require minimum sample size power calculations."
+  ]
+}

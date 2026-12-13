@@ -1,0 +1,1 @@
+"""GrowthMitra FastAPI backend application."""

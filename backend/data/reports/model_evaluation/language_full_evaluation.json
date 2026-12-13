@@ -1,0 +1,311 @@
+{
+  "evaluated_at": "2026-12-13T08:10:46Z",
+  "test_rows": 4897,
+  "intent_macro_f1": 0.9706,
+  "sentiment_macro_f1": 0.5403,
+  "tanglish_independent_test_rows": 986,
+  "tanglish_intent_macro_f1": 1.0,
+  "code_mixed_normalization_probe": {
+    "normalized_text": "Sir silk saree price evlo varum? Discount irukka?",
+    "detected_language": "Tanglish",
+    "detected_script": "Latin",
+    "code_mixed_flag": true,
+    "transliteration_intent_hints": [
+      "available_is",
+      "price_how_much"
+    ]
+  },
+  "intent_report": {
+    "evaluated_at": "2026-12-13T08:05:43Z",
+    "labels": [
+      "appointment",
+      "defer",
+      "general_information",
+      "price_enquiry",
+      "product_enquiry",
+      "purchase_intent",
+      "support",
+      "unsubscribe"
+    ],
+    "val_macro_f1": 0.7481,
+    "test_macro_f1": 0.9706,
+    "per_language_macro_f1": {
+      "English": 1.0,
+      "Hindi": 0.8178,
+      "Hinglish": 1.0,
+      "Tamil": 1.0,
+      "Tanglish": 1.0
+    },
+    "per_script_macro_f1": {
+      "Devanagari": 1.0,
+      "Latin": 1.0,
+      "Mixed_Devanagari_Latin": 0.3333,
+      "Mixed_Tamil_Latin": 1.0,
+      "Tamil": 1.0
+    },
+    "native_reviewed_code_mixed_test_f1": 1.0,
+    "per_class_metrics": {
+      "appointment": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 556.0
+      },
+      "defer": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 490.0
+      },
+      "general_information": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 595.0
+      },
+      "price_enquiry": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 775.0
+      },
+      "product_enquiry": {
+        "precision": 1.0,
+        "recall": 0.8069738480697385,
+        "f1-score": 0.8931771192281185,
+        "support": 803.0
+      },
+      "purchase_intent": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 615.0
+      },
+      "support": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 537.0
+      },
+      "unsubscribe": {
+        "precision": 0.7723935389133627,
+        "recall": 1.0,
+        "f1-score": 0.8715824357912179,
+        "support": 526.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        556,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        490,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        595,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        775,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        648,
+        0,
+        0,
+        155
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        615,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        537,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        526
+      ]
+    ],
+    "advanced_transformer_adapter": {
+      "identifier": "google/muril-base-cased",
+      "licence": "Apache-2.0",
+      "note": "Optional multilingual fine-tuning adapter supported via transformers; TF-IDF+LR packaged for lightweight Render CPU deployment."
+    }
+  },
+  "sentiment_report": {
+    "evaluated_at": "2026-12-13T08:05:53Z",
+    "labels": [
+      "negative",
+      "neutral",
+      "positive"
+    ],
+    "val_macro_f1": 0.5888,
+    "test_macro_f1": 0.5403,
+    "per_language_macro_f1": {
+      "English": 0.4438,
+      "Hindi": 0.3599,
+      "Hinglish": 0.8444,
+      "Tamil": 0.4581,
+      "Tanglish": 0.6054
+    },
+    "per_class_metrics": {
+      "negative": {
+        "precision": 1.0,
+        "recall": 0.7827687776141384,
+        "f1-score": 0.8781495249896737,
+        "support": 1358.0
+      },
+      "neutral": {
+        "precision": 0.10517799352750809,
+        "recall": 0.2968036529680365,
+        "f1-score": 0.15531660692951016,
+        "support": 657.0
+      },
+      "positive": {
+        "precision": 0.7212121212121212,
+        "recall": 0.4954892435808466,
+        "f1-score": 0.5874125874125874,
+        "support": 2882.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        1063,
+        205,
+        90
+      ],
+      [
+        0,
+        195,
+        462
+      ],
+      [
+        0,
+        1454,
+        1428
+      ]
+    ],
+    "error_analysis_samples": [
+      {
+        "sample_id": "LNG_000045",
+        "language": "English",
+        "text": "Please share the catalog details and stock availability for laptop in Lucknow.",
+        "true_sentiment": "positive",
+        "predicted_sentiment": "neutral"
+      },
+      {
+        "sample_id": "LNG_000058",
+        "language": "Tamil",
+        "text": "Ahmedabad அனுப்ப லேப்டாப் மொத்த விலை மற்றும் கொட்டேஷன் அனுப்ப முடியுமா?",
+        "true_sentiment": "neutral",
+        "predicted_sentiment": "positive"
+      },
+      {
+        "sample_id": "LNG_000101",
+        "language": "Tamil",
+        "text": "நேரில் வந்து மூலிகை பேஷியல் மாதிரிகளைப் பார்க்க நாளை காலை அப்பாயின்ட்மென்ட் பதிவு செய்யலாமா?",
+        "true_sentiment": "positive",
+        "predicted_sentiment": "neutral"
+      },
+      {
+        "sample_id": "LNG_000118",
+        "language": "Tamil",
+        "text": "தற்போது தொடர்ந்து மெசேஜ் அனுப்பாமல் இடைவெளி விடவும், பின்னர் நானே அழைக்கிறேன்.",
+        "true_sentiment": "negative",
+        "predicted_sentiment": "positive"
+      },
+      {
+        "sample_id": "LNG_000125",
+        "language": "Tamil",
+        "text": "தற்போது தொடர்ந்து மெசேஜ் அனுப்பாமல் இடைவெளி விடவும், பின்னர் நானே அழைக்கிறேன்.",
+        "true_sentiment": "negative",
+        "predicted_sentiment": "positive"
+      },
+      {
+        "sample_id": "LNG_000140",
+        "language": "English",
+        "text": "Thanks! Please also share your Ahmedabad store address and Sunday timings.",
+        "true_sentiment": "positive",
+        "predicted_sentiment": "neutral"
+      },
+      {
+        "sample_id": "LNG_000150",
+        "language": "Hinglish",
+        "text": "Thank you! Lucknow shop ka address aur Sunday timing bhi bhej dijiye.",
+        "true_sentiment": "positive",
+        "predicted_sentiment": "neutral"
+      },
+      {
+        "sample_id": "LNG_000151",
+        "language": "English",
+        "text": "Thanks! Please also share your Ahmedabad store address and Sunday timings.",
+        "true_sentiment": "positive",
+        "predicted_sentiment": "neutral"
+      },
+      {
+        "sample_id": "LNG_000152",
+        "language": "English",
+        "text": "Thanks! Please also share your Lucknow store address and Sunday timings.",
+        "true_sentiment": "positive",
+        "predicted_sentiment": "neutral"
+      },
+      {
+        "sample_id": "LNG_000171",
+        "language": "Tanglish",
+        "text": "20 herbal facial ku GST bill oda exact quotation price evlo varum sir?",
+        "true_sentiment": "positive",
+        "predicted_sentiment": "neutral"
+      }
+    ]
+  }
+}

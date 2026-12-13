@@ -1,0 +1,5 @@
+{
+  "novelty_formula": "100 * (1 - max_cosine_similarity)",
+  "minimum_recommended_novelty": 35.0,
+  "disclaimer": "Novelty measures semantic distance from reference/recent posts, NOT copyright clearance or factual originality."
+}

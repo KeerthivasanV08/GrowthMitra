@@ -1,0 +1,48 @@
+# ==========================================
+# GrowthMitra Root .gitignore
+# Project-wide exclusions (OS, IDEs, secrets, logs, caches, temp files)
+# Stack-specific rules live in frontend/.gitignore and backend/.gitignore.
+# NOTE: Datasets (data/, *.csv, *.json, *.parquet) and ML code/models
+#       (ml/, *.pkl, *.joblib, *.pt, *.onnx, etc.) are NEVER ignored.
+# ==========================================
+
+# OS-generated files (Windows, macOS, Linux)
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
+.AppleDouble
+.LSOverride
+.directory
+.Trash-*
+*~
+
+# IDE & editor temporary files
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp
+*.swo
+*.swn
+*.bak
+*.sublime-workspace
+*.sublime-project
+
+# Environment & local secret files (preserve templates)
+.env
+.env.*
+!.env.example
+!.env.template
+*.local
+
+# Project-wide logs, temporary files & local caches
+logs/
+*.log
+*.tmp
+*.temp
+.cache/
+tmp/

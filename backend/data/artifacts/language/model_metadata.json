@@ -1,0 +1,11 @@
+{
+  "model_name": "language_and_codemixed_processor",
+  "version": "model_v1.0",
+  "algorithm": "Unicode Block Script ID + Code-Mixed Token Normalizer + Adapter Interfaces",
+  "training_timestamp": "2026-12-13T08:05:54Z",
+  "artifact_path": "D:\\GrowthMitra\\backend\\data\\artifacts\\language\\language_config.json",
+  "limitations": [
+    "BHASHINI ASR/TTS requires valid Government of India API credentials in .env.",
+    "IndicTrans2/MuRIL weights are referenced by HuggingFace ID and not bundled in Git to preserve Render image size."
+  ]
+}
