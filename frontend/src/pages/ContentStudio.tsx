@@ -1,7 +1,16 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  AlertTriangle, BookOpen, Check, CheckCircle2, Copy, Edit3, RefreshCw, ShieldAlert, Sparkles, Tag,
+  AlertTriangle,
+  BookOpen,
+  Check,
+  CheckCircle2,
+  Copy,
+  Edit3,
+  RefreshCw,
+  ShieldAlert,
+  Sparkles,
+  Tag,
 } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -57,7 +66,7 @@ export default function ContentStudio() {
         onSuccess: () => {
           toast({
             title: '3 grounded content directions ready',
-            description: `Drafted in ${language} from ${brandData?.business.name ?? 'brand'} stories and product catalogue (Demo Mode).`,
+            description: `Drafted in ${language} from ${brandData?.business.name ?? 'brand'} stories and product catalogue.`,
           });
         },
       }
@@ -86,7 +95,7 @@ export default function ContentStudio() {
       {
         onSuccess: () => {
           setEditing(null);
-          toast({ title: 'Draft updated', description: 'Changes saved to demo workspace.' });
+          toast({ title: 'Draft updated', description: 'Changes saved to your content workspace.' });
         },
       }
     );
@@ -107,13 +116,13 @@ export default function ContentStudio() {
 
       <div className="grid gap-6 lg:grid-cols-12">
         <SectionCard
-          className="lg:col-span-5"
+          className="lg:col-span-5 h-fit"
           title="Create grounded content"
           description="Grounded in your business profile, brand stories, catalogue & glossary"
         >
           <div className="space-y-4">
-            <div className="rounded-lg border border-primary/20 bg-secondary/50 p-3 text-xs space-y-1.5">
-              <p className="font-medium text-foreground">Grounding sources active (Demo)</p>
+            <div className="rounded-xl border border-primary/20 bg-primary/[0.04] p-3.5 text-xs space-y-2">
+              <p className="font-semibold text-foreground">Grounding sources active</p>
               <div className="flex flex-wrap gap-1.5">
                 <Badge variant="outline">{brandData?.business.name ?? 'Ananya Handicrafts'}</Badge>
                 <Badge variant="outline">{brandData?.stories.length ?? 3} Brand Stories</Badge>
@@ -207,9 +216,12 @@ export default function ContentStudio() {
             </div>
 
             {selectedProduct && (
-              <div className="rounded-lg border p-3 text-xs text-muted-foreground space-y-1">
-                <p className="font-medium text-foreground">Guardrails for {selectedProduct.name}</p>
-                <p>Max discount: <strong className="text-foreground">{selectedProduct.discountLimitPct}%</strong> · Stock: <strong className="text-foreground">{selectedProduct.stock}</strong></p>
+              <div className="rounded-xl border border-border/80 bg-muted/30 p-3.5 text-xs text-muted-foreground space-y-1">
+                <p className="font-semibold text-foreground">Guardrails for {selectedProduct.name}</p>
+                <p>
+                  Max discount: <strong className="text-foreground tabular-nums">{selectedProduct.discountLimitPct}%</strong> · Stock:{' '}
+                  <strong className="text-foreground tabular-nums">{selectedProduct.stock}</strong>
+                </p>
                 <p>Avoid claims: {selectedProduct.prohibitedClaims.join(', ')}</p>
               </div>
             )}
@@ -220,18 +232,23 @@ export default function ContentStudio() {
             </div>
 
             <Button className="w-full" onClick={handleGenerate} disabled={generateMut.isPending}>
-              <Sparkles className="mr-2 h-4 w-4" />
+              <Sparkles className="h-4 w-4" />
               {generateMut.isPending ? 'Generating grounded drafts…' : 'Generate 3 creative directions'}
             </Button>
           </div>
         </SectionCard>
 
         <div className="lg:col-span-7 space-y-4">
-          {isLoading && <Skeleton className="h-64 w-full" />}
+          {isLoading && (
+            <div className="space-y-4">
+              <Skeleton className="h-56 w-full" />
+              <Skeleton className="h-56 w-full" />
+            </div>
+          )}
           {(contents ?? []).map((item) => {
             const meta = angleMeta[item.angle];
             const Icon = meta.icon;
-            const isApproved = !!approvedIds[item.id];
+            const isApproved = !!approvedIds[item.id] || !!(item as GeneratedContent & { approved?: boolean }).approved;
             const isSaved = !!savedIds[item.id];
 
             return (
@@ -251,38 +268,44 @@ export default function ContentStudio() {
               >
                 <div className="space-y-4">
                   <div className="flex items-center gap-2 text-xs text-muted-foreground">
-                    <Icon className="h-3.5 w-3.5 text-primary" />
+                    <div className="flex h-6 w-6 items-center justify-center rounded-md bg-primary/10 text-primary">
+                      <Icon className="h-3.5 w-3.5" />
+                    </div>
                     <span>Angle: <strong className="text-foreground">{meta.label}</strong></span>
                   </div>
 
-                  <p className="rounded-lg bg-muted/50 p-3 text-sm leading-relaxed text-foreground whitespace-pre-wrap">
+                  <p className="rounded-xl border border-border/70 bg-muted/35 p-4 text-sm leading-relaxed text-foreground whitespace-pre-wrap">
                     {item.caption}
                   </p>
 
-                  <p className="text-xs font-medium text-primary">Call to action: {item.cta}</p>
+                  <p className="inline-flex items-center gap-1.5 rounded-md bg-primary/8 px-2.5 py-1 text-xs font-medium text-primary">
+                    Call to action: {item.cta}
+                  </p>
 
-                  <div className="grid gap-3 sm:grid-cols-2 rounded-lg border p-3 text-xs">
+                  <div className="grid gap-4 sm:grid-cols-2 rounded-xl border border-border/80 bg-card p-3.5 text-xs">
                     <div>
-                      <div className="mb-1 flex justify-between">
+                      <div className="mb-1.5 flex justify-between">
                         <span className="text-muted-foreground">Novelty vs market & past posts</span>
-                        <span className="font-semibold tabular-nums">{item.noveltyScore}/100</span>
+                        <span className="font-semibold tabular-nums text-foreground">{item.noveltyScore}/100</span>
                       </div>
                       <ScoreBar value={item.noveltyScore} />
-                      <p className="mt-1 text-[11px] text-muted-foreground">Similarity overlap: {item.similarityPct}% (not legal copyright clearance)</p>
+                      <p className="mt-1.5 text-[11px] text-muted-foreground">
+                        Similarity overlap: {item.similarityPct}% (not legal copyright clearance)
+                      </p>
                     </div>
-                    <div className="space-y-1">
-                      <p className="font-medium text-foreground">Deterministic claim verification</p>
+                    <div className="space-y-1.5">
+                      <p className="font-semibold text-foreground">Deterministic claim verification</p>
                       {item.claims.map((c, idx) => (
                         <div key={idx} className="flex items-start gap-1.5">
                           {c.status === 'verified' ? (
                             <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-success" />
                           ) : (
-                            <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-warning" />
+                            <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-600" />
                           )}
-                          <span>
+                          <span className="leading-snug">
                             {c.text}{' '}
                             {c.status !== 'verified' && (
-                              <span className="font-medium text-warning">({c.status.replace('_', ' ')})</span>
+                              <span className="font-medium text-amber-800">({c.status.replace('_', ' ')})</span>
                             )}
                           </span>
                         </div>
@@ -295,22 +318,22 @@ export default function ContentStudio() {
                     {item.aiDisclosure}
                   </p>
 
-                  <div className="flex flex-wrap items-center gap-2 pt-1">
+                  <div className="flex flex-wrap items-center gap-2 border-t border-border/70 pt-3">
                     <Button size="sm" variant="outline" onClick={() => openEdit(item)}>
-                      <Edit3 className="mr-1.5 h-3.5 w-3.5" /> Edit
+                      <Edit3 className="h-3.5 w-3.5" /> Edit
                     </Button>
                     <Button size="sm" variant="outline" onClick={handleGenerate} disabled={generateMut.isPending}>
-                      <RefreshCw className="mr-1.5 h-3.5 w-3.5" /> Regenerate
+                      <RefreshCw className={`h-3.5 w-3.5 ${generateMut.isPending ? 'animate-spin' : ''}`} /> Regenerate
                     </Button>
                     <Button size="sm" variant="outline" onClick={() => handleCopy(item)}>
-                      <Copy className="mr-1.5 h-3.5 w-3.5" /> Copy
+                      <Copy className="h-3.5 w-3.5" /> Copy
                     </Button>
                     <Button
                       size="sm"
                       variant="secondary"
                       onClick={() => {
                         setSavedIds((s) => ({ ...s, [item.id]: true }));
-                        toast({ title: 'Draft saved', description: 'Saved to your content workspace (Demo Mode).' });
+                        toast({ title: 'Draft saved', description: 'Saved to your content workspace.' });
                       }}
                     >
                       {isSaved ? 'Saved' : 'Save draft'}
@@ -333,7 +356,7 @@ export default function ContentStudio() {
                         );
                       }}
                     >
-                      <Check className="mr-1.5 h-3.5 w-3.5" /> {isApproved || (item as GeneratedContent & { approved?: boolean }).approved ? 'Approved' : 'Approve'}
+                      <Check className="h-3.5 w-3.5" /> {isApproved ? 'Approved' : 'Approve'}
                     </Button>
                   </div>
                 </div>
@@ -347,11 +370,11 @@ export default function ContentStudio() {
         <DialogContent>
           <DialogHeader><DialogTitle>Edit content draft</DialogTitle></DialogHeader>
           <div className="space-y-3">
-            <div className="space-y-1">
+            <div className="space-y-1.5">
               <Label htmlFor="edit-hl">Headline</Label>
               <Input id="edit-hl" value={editHeadline} onChange={(e) => setEditHeadline(e.target.value)} />
             </div>
-            <div className="space-y-1">
+            <div className="space-y-1.5">
               <Label htmlFor="edit-cap">Caption</Label>
               <Textarea id="edit-cap" rows={5} value={editCaption} onChange={(e) => setEditCaption(e.target.value)} />
             </div>

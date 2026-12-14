@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { Save, Server, ShieldCheck, Users } from 'lucide-react';
+import { Save, Server, ShieldCheck } from 'lucide-react';
+import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -10,6 +11,7 @@ import { Switch } from '@/components/ui/switch';
 import { PageHeader, SectionCard, ApiErrorAlert } from '@/components/shared/PageParts';
 import { UI_LANGUAGES, useApp } from '@/context/AppContext';
 import { useSettings, useUpdateSettings } from '@/hooks/useApi';
+import { initials } from '@/lib/format';
 import { authService } from '@/services';
 import { API_BASE_URL, authTokenStorage, DATA_MODE } from '@/services/apiClient';
 import { toast } from '@/hooks/use-toast';
@@ -62,7 +64,7 @@ export default function Settings() {
         },
       },
       {
-        onSuccess: () => toast({ title: 'Settings saved', description: 'Workspace preferences & compliance limits updated (Demo Mode).' }),
+        onSuccess: () => toast({ title: 'Settings saved', description: 'Workspace preferences & compliance limits updated.' }),
       }
     );
   };
@@ -76,7 +78,7 @@ export default function Settings() {
         description="Manage business profile, team roles, quiet hours, follow-up limits, and backend connection status."
         actions={
           <Button onClick={handleSave} disabled={updateSettings.isPending}>
-            <Save className="mr-1.5 h-4 w-4" /> Save settings
+            <Save className="h-4 w-4" /> Save settings
           </Button>
         }
       />
@@ -84,13 +86,13 @@ export default function Settings() {
 
       <div className="grid gap-6 lg:grid-cols-2">
         <SectionCard title="Business & profile">
-          <div className="space-y-3">
-            <div className="space-y-1"><Label>Business name</Label><Input value={bizName} onChange={(e) => setBizName(e.target.value)} /></div>
+          <div className="space-y-3.5">
+            <div className="space-y-1.5"><Label>Business name</Label><Input value={bizName} onChange={(e) => setBizName(e.target.value)} /></div>
             <div className="grid gap-3 sm:grid-cols-2">
-              <div className="space-y-1"><Label>Owner name</Label><Input value={ownerName} onChange={(e) => setOwnerName(e.target.value)} /></div>
-              <div className="space-y-1"><Label>Location</Label><Input value={location} onChange={(e) => setLocation(e.target.value)} /></div>
+              <div className="space-y-1.5"><Label>Owner name</Label><Input value={ownerName} onChange={(e) => setOwnerName(e.target.value)} /></div>
+              <div className="space-y-1.5"><Label>Location</Label><Input value={location} onChange={(e) => setLocation(e.target.value)} /></div>
             </div>
-            <div className="space-y-1">
+            <div className="space-y-1.5">
               <Label>Interface language</Label>
               <Select value={lang} onValueChange={(v) => setLang(v as typeof lang)}>
                 <SelectTrigger><SelectValue /></SelectTrigger>
@@ -103,16 +105,18 @@ export default function Settings() {
         </SectionCard>
 
         <SectionCard title="Quiet hours & frequency caps" description="Deterministic guardrails enforced before any automated follow-up">
-          <div className="space-y-3">
+          <div className="space-y-3.5">
             <div className="grid gap-3 sm:grid-cols-3">
-              <div className="space-y-1"><Label>Quiet hours start</Label><Input type="time" value={quietStart} onChange={(e) => setQuietStart(e.target.value)} /></div>
-              <div className="space-y-1"><Label>Quiet hours end</Label><Input type="time" value={quietEnd} onChange={(e) => setQuietEnd(e.target.value)} /></div>
-              <div className="space-y-1"><Label>Weekly cap / contact</Label><Input type="number" min={1} max={7} value={weeklyCap} onChange={(e) => setWeeklyCap(Number(e.target.value))} /></div>
+              <div className="space-y-1.5"><Label>Quiet hours start</Label><Input type="time" value={quietStart} onChange={(e) => setQuietStart(e.target.value)} /></div>
+              <div className="space-y-1.5"><Label>Quiet hours end</Label><Input type="time" value={quietEnd} onChange={(e) => setQuietEnd(e.target.value)} /></div>
+              <div className="space-y-1.5"><Label>Weekly cap / contact</Label><Input type="number" min={1} max={7} value={weeklyCap} onChange={(e) => setWeeklyCap(Number(e.target.value))} /></div>
             </div>
-            <div className="flex items-center justify-between rounded-lg border p-3 text-sm">
+            <div className="flex items-center justify-between gap-3 rounded-xl border border-border/80 bg-muted/20 p-3.5 text-sm">
               <div>
-                <p className="font-medium flex items-center gap-1.5"><ShieldCheck className="h-4 w-4 text-success" /> Require owner approval for first-time messages</p>
-                <p className="text-xs text-muted-foreground">Recommended for MVP safety and tone verification.</p>
+                <p className="font-medium flex items-center gap-1.5 text-foreground">
+                  <ShieldCheck className="h-4 w-4 text-success shrink-0" /> Require owner approval for first-time messages
+                </p>
+                <p className="mt-0.5 text-xs text-muted-foreground">Recommended for MVP safety and tone verification.</p>
               </div>
               <Switch checked={requireApproval} onCheckedChange={setRequireApproval} />
             </div>
@@ -120,16 +124,16 @@ export default function Settings() {
         </SectionCard>
 
         <SectionCard title="Notification preferences">
-          <div className="space-y-3 text-sm">
-            <div className="flex items-center justify-between">
+          <div className="space-y-2.5 text-sm">
+            <div className="flex items-center justify-between rounded-xl border border-border/75 bg-muted/15 px-3.5 py-2.5">
               <span>New enquiry alerts</span>
               <Switch checked={notifyEnquiry} onCheckedChange={setNotifyEnquiry} />
             </div>
-            <div className="flex items-center justify-between">
+            <div className="flex items-center justify-between rounded-xl border border-border/75 bg-muted/15 px-3.5 py-2.5">
               <span>Consent withdrawal & opt-out alerts</span>
               <Switch checked={notifyWithdraw} onCheckedChange={setNotifyWithdraw} />
             </div>
-            <div className="flex items-center justify-between">
+            <div className="flex items-center justify-between rounded-xl border border-border/75 bg-muted/15 px-3.5 py-2.5">
               <span>Weekly growth review summary</span>
               <Switch checked={notifyWeekly} onCheckedChange={setNotifyWeekly} />
             </div>
@@ -137,19 +141,21 @@ export default function Settings() {
         </SectionCard>
 
         <SectionCard title="Backend API & Authentication">
-          <div className="space-y-3 text-sm">
-            <div className="flex items-center justify-between rounded-lg border p-3">
-              <div className="flex items-center gap-2">
-                <Server className="h-4 w-4 text-primary" />
+          <div className="space-y-3.5 text-sm">
+            <div className="flex items-center justify-between gap-3 rounded-xl border border-border/80 bg-muted/20 p-3.5">
+              <div className="flex items-center gap-2.5">
+                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                  <Server className="h-4 w-4" />
+                </div>
                 <div>
-                  <p className="font-medium">Current mode</p>
+                  <p className="font-medium text-foreground">Current mode</p>
                   <p className="text-xs text-muted-foreground">
-                    {DATA_MODE === 'demo' ? 'Running on clearly labelled synthetic Ananya Handicrafts demo fixtures.' : `Connected to ${API_BASE_URL}`}
+                    {DATA_MODE === 'demo' ? 'Using local Ananya Handicrafts workspace records.' : `Connected to ${API_BASE_URL}`}
                   </p>
                 </div>
               </div>
               <Badge variant={DATA_MODE === 'demo' ? 'warning' : 'success'}>
-                {DATA_MODE === 'demo' ? 'Demo Mode' : 'Live API'}
+                {DATA_MODE === 'demo' ? 'Workspace data' : 'Live API'}
               </Badge>
             </div>
             {data?.integrations && (
@@ -159,7 +165,7 @@ export default function Settings() {
                 <Badge variant="outline">Neo4j: {data.integrations.neo4jConfigured ? 'configured' : 'SQL/NetworkX fallback'}</Badge>
               </div>
             )}
-            <div className="grid gap-2 sm:grid-cols-2 pt-1">
+            <div className="grid gap-2.5 sm:grid-cols-2 pt-1">
               <Input value={loginEmail} onChange={(e) => setLoginEmail(e.target.value)} placeholder="Email" aria-label="Auth email" />
               <Input type="password" value={loginPass} onChange={(e) => setLoginPass(e.target.value)} placeholder="Password" aria-label="Auth password" />
             </div>
@@ -192,12 +198,19 @@ export default function Settings() {
       </div>
 
       <SectionCard title="Team members & roles">
-        <div className="grid gap-3 sm:grid-cols-3 text-xs">
+        <div className="grid gap-3.5 sm:grid-cols-3 text-xs">
           {(data?.settings.teamMembers ?? []).map((tm) => (
-            <div key={tm.id} className="rounded-lg border p-3 space-y-1">
-              <p className="font-medium text-sm flex items-center gap-1.5"><Users className="h-3.5 w-3.5 text-primary" /> {tm.name}</p>
-              <p className="text-muted-foreground">{tm.email}</p>
-              <Badge variant="outline">{tm.role}</Badge>
+            <div key={tm.id} className="flex items-start gap-3 rounded-xl border border-border/80 bg-muted/20 p-3.5">
+              <Avatar className="h-9 w-9 shrink-0">
+                <AvatarFallback className="bg-primary/10 text-xs font-semibold text-primary">
+                  {initials(tm.name)}
+                </AvatarFallback>
+              </Avatar>
+              <div className="min-w-0 flex-1 space-y-1">
+                <p className="truncate font-semibold text-sm text-foreground">{tm.name}</p>
+                <p className="truncate text-muted-foreground">{tm.email}</p>
+                <Badge variant="outline">{tm.role}</Badge>
+              </div>
             </div>
           ))}
         </div>

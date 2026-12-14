@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Edit3, Eye, Plus, Search } from 'lucide-react';
+import { AlertCircle, CheckCircle2, Edit3, Eye, Layers, Package, Plus, Search, X } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -11,7 +11,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sheet';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { PageHeader, SectionCard, StatCard } from '@/components/shared/PageParts';
+import { EmptyState, PageHeader, SectionCard, StatCard } from '@/components/shared/PageParts';
 import { StatusBadge } from '@/components/shared/StatusBadge';
 import { useCreateProduct, useProducts, useUpdateProduct } from '@/hooks/useApi';
 import { formatINR } from '@/lib/format';
@@ -120,23 +120,39 @@ export default function Catalogue() {
       <PageHeader
         title="Product Catalogue"
         description="Single source of truth for pricing, stock, margins, and claim verification across Content Studio and Follow-ups."
-        actions={<Button onClick={openAdd}><Plus className="mr-1.5 h-4 w-4" /> Add product</Button>}
+        actions={<Button onClick={openAdd}><Plus className="h-4 w-4" /> Add product</Button>}
       />
 
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <StatCard label="Total products" value={String(products?.length ?? 0)} loading={isLoading} />
-        <StatCard label="Active items" value={String((products ?? []).filter((p) => p.active).length)} loading={isLoading} />
-        <StatCard label="Out of stock" value={String((products ?? []).filter((p) => p.stock === 0).length)} loading={isLoading} />
-        <StatCard label="Categories" value={String(categories.length)} loading={isLoading} />
+      <div className="grid grid-cols-2 gap-3.5 lg:grid-cols-4">
+        <StatCard label="Total products" value={String(products?.length ?? 0)} loading={isLoading} icon={<Package className="h-3.5 w-3.5" />} tone="primary" />
+        <StatCard label="Active items" value={String((products ?? []).filter((p) => p.active).length)} loading={isLoading} icon={<CheckCircle2 className="h-3.5 w-3.5" />} tone="success" />
+        <StatCard label="Out of stock" value={String((products ?? []).filter((p) => p.stock === 0).length)} loading={isLoading} icon={<AlertCircle className="h-3.5 w-3.5" />} tone="danger" />
+        <StatCard label="Categories" value={String(categories.length)} loading={isLoading} icon={<Layers className="h-3.5 w-3.5" />} />
       </div>
 
       <SectionCard
         title="Catalogue items"
+        noPadding
         actions={
           <div className="flex flex-wrap gap-2">
             <div className="relative">
-              <Search className="absolute left-2.5 top-2.5 h-3.5 w-3.5 text-muted-foreground" />
-              <Input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search products…" className="h-8 pl-8 w-44 text-xs" />
+              <Search className="pointer-events-none absolute left-2.5 top-2 h-3.5 w-3.5 text-muted-foreground" />
+              <Input
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                placeholder="Search products…"
+                className="h-8 w-44 pl-8 pr-7 text-xs"
+              />
+              {search && (
+                <button
+                  type="button"
+                  onClick={() => setSearch('')}
+                  aria-label="Clear product search"
+                  className="absolute right-2 top-2 text-muted-foreground hover:text-foreground"
+                >
+                  <X className="h-3.5 w-3.5" />
+                </button>
+              )}
             </div>
             <Select value={category} onValueChange={setCategory}>
               <SelectTrigger className="h-8 w-36 text-xs"><SelectValue /></SelectTrigger>
@@ -148,85 +164,100 @@ export default function Catalogue() {
           </div>
         }
       >
-        {isLoading && <Skeleton className="h-44 w-full" />}
-        <div className="overflow-x-auto">
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>Product</TableHead>
-                <TableHead>Price</TableHead>
-                <TableHead>Stock</TableHead>
-                <TableHead>Limits</TableHead>
-                <TableHead>Approved / Prohibited claims</TableHead>
-                <TableHead>Status</TableHead>
-                <TableHead />
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {filtered.map((p) => (
-                <TableRow key={p.id}>
-                  <TableCell>
-                    <p className="font-medium">{p.name}</p>
-                    <span className="text-xs text-muted-foreground">{p.category}</span>
-                  </TableCell>
-                  <TableCell className="tabular-nums">{formatINR(p.price)}</TableCell>
-                  <TableCell className="tabular-nums">
-                    <span className={p.stock === 0 ? 'text-danger font-medium' : ''}>{p.stock}</span>
-                  </TableCell>
-                  <TableCell className="text-xs tabular-nums">
-                    Max disc: {p.discountLimitPct}%<br />Min margin: {p.minMarginPct}%
-                  </TableCell>
-                  <TableCell className="text-xs max-w-xs">
-                    <p className="text-success truncate">✓ {p.approvedClaims.join(', ')}</p>
-                    <p className="text-danger truncate">✕ {p.prohibitedClaims.join(', ')}</p>
-                  </TableCell>
-                  <TableCell>
-                    <div className="flex items-center gap-2">
-                      <Switch
-                        checked={p.active}
-                        onCheckedChange={(v) => updateProduct.mutate({ id: p.id, patch: { active: v } })}
-                        aria-label={`Toggle ${p.name} active`}
-                      />
-                      <StatusBadge variant={p.active ? 'success' : 'neutral'} label={p.active ? 'Active' : 'Inactive'} />
-                    </div>
-                  </TableCell>
-                  <TableCell className="text-right whitespace-nowrap">
-                    <Button size="sm" variant="ghost" onClick={() => setDrawerProduct(p)} aria-label={`View ${p.name}`}>
-                      <Eye className="h-3.5 w-3.5" />
-                    </Button>
-                    <Button size="sm" variant="ghost" onClick={() => openEdit(p)} aria-label={`Edit ${p.name}`}>
-                      <Edit3 className="h-3.5 w-3.5" />
-                    </Button>
-                  </TableCell>
+        {isLoading && <div className="p-5"><Skeleton className="h-44 w-full" /></div>}
+        {!isLoading && filtered.length === 0 ? (
+          <EmptyState
+            icon={<Package className="h-5 w-5" />}
+            title="No matching products"
+            description="Adjust your search or category filter, or add a new product to the catalogue."
+            action={<Button size="sm" variant="outline" onClick={() => { setSearch(''); setCategory('all'); }}>Reset filters</Button>}
+          />
+        ) : (
+          <div className="overflow-x-auto">
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>Product</TableHead>
+                  <TableHead>Price</TableHead>
+                  <TableHead>Stock</TableHead>
+                  <TableHead>Limits</TableHead>
+                  <TableHead>Approved / Prohibited claims</TableHead>
+                  <TableHead>Status</TableHead>
+                  <TableHead />
                 </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        </div>
+              </TableHeader>
+              <TableBody>
+                {filtered.map((p) => (
+                  <TableRow key={p.id}>
+                    <TableCell>
+                      <p className="font-semibold text-foreground">{p.name}</p>
+                      <span className="text-xs text-muted-foreground">{p.category}</span>
+                    </TableCell>
+                    <TableCell className="font-medium tabular-nums">{formatINR(p.price)}</TableCell>
+                    <TableCell className="tabular-nums">
+                      {p.stock === 0 ? (
+                        <StatusBadge variant="danger" label="Out of stock" withIcon={false} />
+                      ) : (
+                        <span className="font-medium">{p.stock}</span>
+                      )}
+                    </TableCell>
+                    <TableCell className="text-xs tabular-nums text-muted-foreground">
+                      Max disc: <strong className="text-foreground">{p.discountLimitPct}%</strong>
+                      <br />
+                      Min margin: <strong className="text-foreground">{p.minMarginPct}%</strong>
+                    </TableCell>
+                    <TableCell className="text-xs max-w-xs space-y-0.5">
+                      <p className="text-success truncate">✓ {p.approvedClaims.join(', ')}</p>
+                      <p className="text-danger truncate">✕ {p.prohibitedClaims.join(', ')}</p>
+                    </TableCell>
+                    <TableCell>
+                      <div className="flex items-center gap-2">
+                        <Switch
+                          checked={p.active}
+                          onCheckedChange={(v) => updateProduct.mutate({ id: p.id, patch: { active: v } })}
+                          aria-label={`Toggle ${p.name} active`}
+                        />
+                        <StatusBadge variant={p.active ? 'success' : 'neutral'} label={p.active ? 'Active' : 'Inactive'} />
+                      </div>
+                    </TableCell>
+                    <TableCell className="text-right whitespace-nowrap">
+                      <Button size="sm" variant="ghost" onClick={() => setDrawerProduct(p)} aria-label={`View ${p.name}`}>
+                        <Eye className="h-3.5 w-3.5" />
+                      </Button>
+                      <Button size="sm" variant="ghost" onClick={() => openEdit(p)} aria-label={`Edit ${p.name}`}>
+                        <Edit3 className="h-3.5 w-3.5" />
+                      </Button>
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </div>
+        )}
       </SectionCard>
 
       <Sheet open={!!drawerProduct} onOpenChange={(o) => !o && setDrawerProduct(null)}>
         <SheetContent>
           <SheetHeader><SheetTitle>{drawerProduct?.name}</SheetTitle></SheetHeader>
           {drawerProduct && (
-            <div className="mt-4 space-y-4 text-sm">
+            <div className="mt-5 space-y-4 text-sm">
               <div className="flex gap-2">
                 <Badge variant="outline">{drawerProduct.category}</Badge>
                 <StatusBadge variant={drawerProduct.active ? 'success' : 'neutral'} label={drawerProduct.active ? 'Active' : 'Inactive'} />
               </div>
-              <div className="grid grid-cols-2 gap-3 rounded-lg border p-3 text-xs">
-                <div><span className="text-muted-foreground">Price</span><p className="font-semibold text-base">{formatINR(drawerProduct.price)}</p></div>
-                <div><span className="text-muted-foreground">Stock</span><p className="font-semibold text-base">{drawerProduct.stock}</p></div>
-                <div><span className="text-muted-foreground">Discount limit</span><p className="font-semibold">{drawerProduct.discountLimitPct}%</p></div>
-                <div><span className="text-muted-foreground">Minimum margin</span><p className="font-semibold">{drawerProduct.minMarginPct}%</p></div>
+              <div className="grid grid-cols-2 gap-3 rounded-xl border border-border/80 bg-muted/25 p-3.5 text-xs">
+                <div><span className="text-muted-foreground">Price</span><p className="mt-0.5 font-semibold text-base tabular-nums">{formatINR(drawerProduct.price)}</p></div>
+                <div><span className="text-muted-foreground">Stock</span><p className="mt-0.5 font-semibold text-base tabular-nums">{drawerProduct.stock}</p></div>
+                <div><span className="text-muted-foreground">Discount limit</span><p className="mt-0.5 font-semibold tabular-nums">{drawerProduct.discountLimitPct}%</p></div>
+                <div><span className="text-muted-foreground">Minimum margin</span><p className="mt-0.5 font-semibold tabular-nums">{drawerProduct.minMarginPct}%</p></div>
               </div>
-              <div>
-                <p className="text-xs font-semibold text-success mb-1">Approved claims</p>
-                <ul className="list-disc pl-4 text-xs space-y-1">{drawerProduct.approvedClaims.map((c) => <li key={c}>{c}</li>)}</ul>
+              <div className="rounded-xl border border-success/25 bg-success/5 p-3.5">
+                <p className="text-xs font-semibold text-success mb-1.5">Approved claims</p>
+                <ul className="list-disc pl-4 text-xs space-y-1 text-foreground/90">{drawerProduct.approvedClaims.map((c) => <li key={c}>{c}</li>)}</ul>
               </div>
-              <div>
-                <p className="text-xs font-semibold text-danger mb-1">Prohibited claims</p>
-                <ul className="list-disc pl-4 text-xs space-y-1">{drawerProduct.prohibitedClaims.map((c) => <li key={c}>{c}</li>)}</ul>
+              <div className="rounded-xl border border-danger/25 bg-danger/5 p-3.5">
+                <p className="text-xs font-semibold text-danger mb-1.5">Prohibited claims</p>
+                <ul className="list-disc pl-4 text-xs space-y-1 text-foreground/90">{drawerProduct.prohibitedClaims.map((c) => <li key={c}>{c}</li>)}</ul>
               </div>
             </div>
           )}
@@ -238,17 +269,17 @@ export default function Catalogue() {
           <DialogHeader><DialogTitle>{editing ? 'Edit product' : 'Add product'}</DialogTitle></DialogHeader>
           <div className="space-y-3">
             <div className="grid grid-cols-2 gap-3">
-              <div className="space-y-1"><Label>Product name</Label><Input value={name} onChange={(e) => setName(e.target.value)} /></div>
-              <div className="space-y-1"><Label>Category</Label><Input value={cat} onChange={(e) => setCat(e.target.value)} /></div>
+              <div className="space-y-1.5"><Label>Product name</Label><Input value={name} onChange={(e) => setName(e.target.value)} /></div>
+              <div className="space-y-1.5"><Label>Category</Label><Input value={cat} onChange={(e) => setCat(e.target.value)} /></div>
             </div>
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-              <div className="space-y-1"><Label>Price (₹)</Label><Input type="number" value={price} onChange={(e) => setPrice(Number(e.target.value))} /></div>
-              <div className="space-y-1"><Label>Stock</Label><Input type="number" value={stock} onChange={(e) => setStock(Number(e.target.value))} /></div>
-              <div className="space-y-1"><Label>Max disc %</Label><Input type="number" value={discountLimitPct} onChange={(e) => setDiscountLimitPct(Number(e.target.value))} /></div>
-              <div className="space-y-1"><Label>Min margin %</Label><Input type="number" value={minMarginPct} onChange={(e) => setMinMarginPct(Number(e.target.value))} /></div>
+              <div className="space-y-1.5"><Label>Price (₹)</Label><Input type="number" value={price} onChange={(e) => setPrice(Number(e.target.value))} /></div>
+              <div className="space-y-1.5"><Label>Stock</Label><Input type="number" value={stock} onChange={(e) => setStock(Number(e.target.value))} /></div>
+              <div className="space-y-1.5"><Label>Max disc %</Label><Input type="number" value={discountLimitPct} onChange={(e) => setDiscountLimitPct(Number(e.target.value))} /></div>
+              <div className="space-y-1.5"><Label>Min margin %</Label><Input type="number" value={minMarginPct} onChange={(e) => setMinMarginPct(Number(e.target.value))} /></div>
             </div>
-            <div className="space-y-1"><Label>Approved claims (comma-separated)</Label><Textarea rows={2} value={approvedText} onChange={(e) => setApprovedText(e.target.value)} /></div>
-            <div className="space-y-1"><Label>Prohibited claims (comma-separated)</Label><Textarea rows={2} value={prohibitedText} onChange={(e) => setProhibitedText(e.target.value)} /></div>
+            <div className="space-y-1.5"><Label>Approved claims (comma-separated)</Label><Textarea rows={2} value={approvedText} onChange={(e) => setApprovedText(e.target.value)} /></div>
+            <div className="space-y-1.5"><Label>Prohibited claims (comma-separated)</Label><Textarea rows={2} value={prohibitedText} onChange={(e) => setProhibitedText(e.target.value)} /></div>
           </div>
           <DialogFooter>
             <Button variant="outline" onClick={() => setFormOpen(false)}>Cancel</Button>
