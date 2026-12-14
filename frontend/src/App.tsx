@@ -1,4 +1,4 @@
-import { Navigate, Route, Routes } from 'react-router-dom';
+import { Route, Routes } from 'react-router-dom';
 import { AppLayout } from '@/components/layout/AppLayout';
 import Dashboard from '@/pages/Dashboard';
 import Leads from '@/pages/Leads';
@@ -15,12 +15,13 @@ import BrandProfile from '@/pages/BrandProfile';
 import Compliance from '@/pages/Compliance';
 import Copilot from '@/pages/Copilot';
 import Settings from '@/pages/Settings';
+import Landing from '@/pages/Landing';
 import NotFound from '@/pages/NotFound';
 
 function App() {
   return (
     <Routes>
-      <Route path="/" element={<Navigate to="/dashboard" replace />} />
+      <Route path="/" element={<Landing />} />
       <Route element={<AppLayout />}>
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/leads" element={<Leads />} />

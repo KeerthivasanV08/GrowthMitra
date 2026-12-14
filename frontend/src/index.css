@@ -155,8 +155,155 @@
   box-shadow: 0 18px 50px -28px hsl(0 0% 0% / 0.8);
 }
 
+.landing-page {
+  background-image:
+    radial-gradient(ellipse 52% 32% at 86% 12%, hsl(43 72% 82% / 0.24), transparent),
+    radial-gradient(ellipse 50% 30% at 5% 48%, hsl(43 45% 88% / 0.22), transparent);
+  background-size: 140% 140%;
+  background-position: 0% 50%, 100% 50%;
+  animation: landing-background-drift 28s ease-in-out infinite alternate;
+}
+.dark .landing-page {
+  background-image:
+    radial-gradient(ellipse 52% 32% at 86% 12%, hsl(215 12% 48% / 0.13), transparent),
+    radial-gradient(ellipse 50% 30% at 5% 48%, hsl(220 8% 38% / 0.12), transparent);
+}
+.landing-aurora {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background-image:
+    linear-gradient(180deg, hsl(var(--background) / 0.26), hsl(var(--background) / 0.58) 58%, hsl(var(--background) / 0.82)),
+    url("/landing-aurora.png");
+  background-position: center;
+  background-size: cover;
+  opacity: 0.58;
+  pointer-events: none;
+  animation: landing-aurora-drift 26s ease-in-out infinite alternate;
+  will-change: transform;
+}
+.landing-spotlight {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(180deg, hsl(var(--background) / 0.64), hsl(var(--background) / 0.4) 58%, hsl(var(--background) / 0.72)),
+    url("/landing-light-bg.png");
+  background-position: center;
+  background-size: cover;
+  opacity: 0.5;
+  pointer-events: none;
+  animation: landing-spotlight-drift 26s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@keyframes landing-aurora-drift {
+  from { transform: scale(1.05) translate3d(-2%, -1%, 0); }
+  to { transform: scale(1.12) translate3d(2%, 1%, 0); }
+}
+@keyframes landing-spotlight-drift {
+  from { transform: scale(1.04) translate3d(-2.5%, -1%, 0); }
+  to { transform: scale(1.12) translate3d(2.5%, 1%, 0); }
+}
+@keyframes landing-background-drift {
+  to { background-position: 100% 50%, 0% 50%; }
+}
+.landing-nav-link {
+  @apply text-sm font-medium text-muted-foreground transition-colors hover:text-foreground;
+}
+.landing-hero::before {
+  position: absolute;
+  top: 3rem;
+  right: -9rem;
+  width: 30rem;
+  height: 30rem;
+  border: 1px solid hsl(var(--primary) / 0.09);
+  border-radius: 9999px;
+  content: "";
+  pointer-events: none;
+  animation: landing-orbit-drift 34s ease-in-out infinite alternate;
+}
+.landing-hero::after {
+  position: absolute;
+  top: 6rem;
+  right: -6rem;
+  width: 24rem;
+  height: 24rem;
+  border: 1px solid hsl(var(--primary) / 0.08);
+  border-radius: 9999px;
+  content: "";
+  pointer-events: none;
+  animation: landing-orbit-drift 42s ease-in-out infinite alternate-reverse;
+}
+@keyframes landing-orbit-drift {
+  to { transform: rotate(8deg) scale(1.04); }
+}
+.landing-heading-accent {
+  background: linear-gradient(100deg, hsl(39 74% 38%), hsl(34 68% 52%));
+  background-clip: text;
+  color: transparent;
+}
+.dark .landing-heading-accent {
+  background-image: linear-gradient(100deg, hsl(215 10% 86%), hsl(215 8% 63%));
+}
+.landing-reveal {
+  animation: landing-reveal 600ms cubic-bezier(0.2, 0.75, 0.3, 1) both;
+}
+.landing-reveal-later {
+  animation-delay: 120ms;
+}
+@keyframes landing-reveal {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.landing-preview {
+  background-image: linear-gradient(145deg, hsl(var(--card)), hsl(var(--card) / 0.92));
+}
+.landing-stat {
+  @apply flex min-h-[88px] flex-col rounded-xl border border-border/70 bg-background/70 p-2.5;
+}
+.landing-stat strong {
+  @apply mt-1 text-xl font-semibold tracking-tight;
+}
+.landing-stat-note {
+  @apply mt-auto pt-1 text-[9px] text-muted-foreground;
+}
+.landing-chart-bar {
+  transform-origin: bottom;
+  animation: landing-bar-rise 620ms cubic-bezier(0.2, 0.75, 0.3, 1) both;
+}
+@keyframes landing-bar-rise {
+  from { opacity: 0.35; transform: scaleY(0.2); }
+  to { opacity: 1; transform: scaleY(1); }
+}
+.landing-float {
+  animation: landing-float 4s ease-in-out infinite;
+}
+@keyframes landing-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+.landing-highlights {
+  backdrop-filter: blur(12px);
+}
+.landing-trust {
+  background: linear-gradient(110deg, hsl(43 65% 92% / 0.78), hsl(var(--card) / 0.92) 72%);
+}
+.dark .landing-trust {
+  background: linear-gradient(110deg, hsl(215 9% 22% / 0.9), hsl(var(--card) / 0.92) 72%);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .gm-animate-in {
+    animation: none;
+  }
+  .landing-reveal,
+  .landing-chart-bar,
+  .landing-float,
+  .landing-page,
+  .landing-hero::before,
+  .landing-hero::after,
+  .landing-aurora,
+  .landing-spotlight {
     animation: none;
   }
   * {
